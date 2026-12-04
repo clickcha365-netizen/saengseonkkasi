@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>생선까시 · 노원 공릉동 생선구이 맛집 · 우리가족 건강한 밥상</title>
+  <meta name="description" content="서울 노원구 공릉동 생선구이 전문점 생선까시. 고등어·삼치·갈치 구이와 동태탕, 알탕, 김치고등어 조림을 정갈한 반찬과 함께 냅니다. 모든 메뉴 밀키트 포장 가능(전품목 2,000원 할인). 공릉역 도보 3분, 02-977-9293." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="생선까시 · 노원 공릉동 생선구이 맛집 · 우리가족 건강한 밥상" />
+  <meta property="og:description" content="노릇하게 구운 생선구이와 시원한 탕, 깊은 조림. 매일 정성껏 차리는 우리가족 건강한 밥상. 전 메뉴 포장(밀키트) 2,000원 할인." />
+  <meta property="og:locale" content="ko_KR" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "생선까시",
+    "description": "서울 노원구 공릉동 생선구이 전문점. 생선구이·탕·조림과 밀키트 포장.",
+    "servesCuisine": "한식, 생선구이",
+    "priceRange": "₩₩",
+    "telephone": "+82-2-977-9293",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "동일로191가길 22, 1층",
+      "addressLocality": "노원구",
+      "addressRegion": "서울특별시",
+      "addressCountry": "KR"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "10:00",
+      "closes": "22:00"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f2ede4;
+      --ink: #1e2328;
+      --muted: #5d646d;
+      --navy: #14283c;
+      --navy-2: #1f3b57;
+      --accent: #c86d2d;
+      --accent-soft: #fdf1e8;
+      --line: #e4ddd2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(20, 40, 60, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121519;
+        --surface: #1b2027;
+        --surface-soft: #232a33;
+        --ink: #f1f3f5;
+        --muted: #a6aeb8;
+        --navy: #0f1b29;
+        --navy-2: #1b3149;
+        --accent: #e58b47;
+        --accent-soft: rgba(229, 139, 71, 0.14);
+        --line: #2c343f;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Container */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 780px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+    .hero-copy {
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (min-width: 780px) {
+      .hero-copy { padding: 40px 36px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.98rem;
+      max-width: 46ch;
+    }
+    .hero-promo {
+      background: rgba(229, 139, 71, 0.22);
+      border: 1px solid rgba(229, 139, 71, 0.55);
+      color: #ffd8b8;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .hero-media {
+      position: relative;
+      min-height: 230px;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Quick Info Strip */
+    .info-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .info-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .info-pill .ico {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .info-pill strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .info-pill span {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    /* Section */
+    section { margin-top: 34px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.38rem;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Signature Showcase */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .showcase { grid-template-columns: 1fr 1fr; }
+    }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .story-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .story-body { padding: 16px 18px; }
+    .story-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .story-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Menu Controls */
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .takeout-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .takeout-toggle input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .menu-note {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .menu-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .menu-item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .menu-item-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .menu-item-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .menu-price {
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .menu-price del {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Origin & Location */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 780px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .card-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.06rem;
+    }
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      font-size: 0.87rem;
+    }
+    .origin-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 5px;
+    }
+    .origin-row span:first-child { color: var(--muted); }
+    .origin-row span:last-child { font-weight: 700; }
+
+    .loc-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .loc-list li strong {
+      display: inline-block;
+      width: 72px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .map-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 34px;
+      padding: 20px 16px 8px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🐟</span>
+        <span>생선까시</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#menu">메뉴</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">노원구 공릉동 · 우리가족 건강한 밥상</span>
+        <h1>겉은 바삭, 속은 촉촉<br />매일 정성껏 굽는 생선까시</h1>
+        <p>
+          노릇하게 구워낸 생선구이와 시원한 탕, 깊은 양념의 조림까지.
+          혼밥부터 가족 외식, 집에서 편하게 드시는 밀키트 포장까지 준비되어 있습니다.
+        </p>
+        <div class="hero-promo">
+          🎁 모든 메뉴 포장(밀키트) 가능 · <strong>전품목 2,000원 할인</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:02-977-9293">📞 전화 주문 · 02-977-9293</a>
+          <a class="btn btn-ghost" href="#menu">🍽️ 메뉴 보기</a>
+          <a class="btn btn-ghost" href="https://place.map.kakao.com/1674504332">📍 길찾기</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/photo2.jpg" alt="생선까시 생선구이와 정갈한 한상" />
+      </div>
+    </div>
+
+    <!-- Quick Info -->
+    <div class="info-strip">
+      <div class="info-pill">
+        <div class="ico">🕙</div>
+        <div>
+          <strong>영업시간</strong>
+          <span>오전 10:00 ~ 오후 10:00</span>
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="ico">📍</div>
+        <div>
+          <strong>매장 위치</strong>
+          <span>서울 노원구 동일로191가길 22 1층</span>
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="ico">📞</div>
+        <div>
+          <strong>전화 · 포장 문의</strong>
+          <span><a href="tel:02-977-9293">02-977-9293</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature -->
+    <section>
+      <div class="sec-head">
+        <h2>✨ 생선까시의 한 상</h2>
+        <p class="sec-sub">정갈한 밑반찬과 함께 내어드리는 건강한 집밥</p>
+      </div>
+      <div class="showcase">
+        <div class="story-card">
+          <img src="images/photo2.jpg" alt="고등어구이와 탕 상차림" />
+          <div class="story-body">
+            <h3>담백한 생선구이 &amp; 따끈한 탕</h3>
+            <p>노르웨이 고등어, 국내산 삼치, 임연수, 갈치 등 주문 즉시 먹기 좋게 구워 정갈한 반찬과 함께 차려냅니다.</p>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="images/photo3.jpg" alt="노릇하게 구운 생선구이" />
+          <div class="story-body">
+            <h3>2인분 이상 전골냄비 &amp; 전품목 포장 할인</h3>
+            <p>탕류는 2인분 이상 주문 시 전골냄비로 조리해 드리며, 전 메뉴 밀키트 포장 시 2,000원 할인 혜택을 드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+      <div class="sec-head">
+        <h2>🍽️ 전체 메뉴</h2>
+        <p class="sec-sub">모든 메뉴 포장 가능 (밀키트 2,000원 할인)</p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="tabs" id="menu-tabs">
+          <button class="tab-btn active" data-cat="grill">담백한 구이류</button>
+          <button class="tab-btn" data-cat="soup">시원한 탕류</button>
+          <button class="tab-btn" data-cat="braised">맛있는 조림류</button>
+          <button class="tab-btn" data-cat="special">별미</button>
+          <button class="tab-btn" data-cat="drink">주류 · 음료</button>
+        </div>
+
+        <label class="takeout-toggle">
+          <input type="checkbox" id="takeout-check" />
+          <span>포장 할인가 보기 (-2,000원)</span>
+        </label>
+      </div>
+
+      <div class="menu-note" id="menu-note">
+        노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.
+      </div>
+
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- Location -->
+    <section id="location">
+      <div class="card-box">
+        <h3>📍 오시는 길 · 영업 안내</h3>
+        <ul class="loc-list">
+          <li><strong>주소</strong> 서울 노원구 동일로191가길 22, 1층 (공릉동 379-25)</li>
+          <li><strong>교통</strong> 지하철 7호선 공릉역 도보 약 3분</li>
+          <li><strong>영업시간</strong> 매일 오전 10:00 ~ 오후 10:00</li>
+          <li><strong>전화</strong> <a href="tel:02-977-9293">02-977-9293</a></li>
+        </ul>
+        <div class="map-btns">
+          <a class="btn-outline" href="https://place.map.kakao.com/1674504332">🗺️ 카카오맵으로 보기</a>
+          <a class="btn-outline" href="https://maps.google.com/?cid=11959274710586912499">📍 구글 지도로 보기</a>
+          <a class="btn-outline" href="tel:02-977-9293">📞 전화 걸기</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>생선까시 · 대표 차영민 · 사업자등록번호 589-07-00711</div>
+      <div>서울특별시 노원구 동일로191가길 22 1층 · 인스타그램 @fishkkasii</div>
+    </footer>
+  </main>
+
+  <script>
+    const MENU_DATA = {
+      grill: {
+        note: "노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.",
+        takeoutEligible: true,
+        items: [
+          { name: "고등어구이", price: 14000, tag: "인기" },
+          { name: "삼치구이", price: 14000 },
+          { name: "특삼치구이", price: 16000, tag: "추천" },
+          { name: "임연수구이", price: 15000 },
+          { name: "갈치구이", price: 14000 },
+          { name: "대물삼치", price: 23000, sub: "큼직한 사이즈" },
+          { name: "대물반마리삼치", price: 14000 }
+        ]
+      },
+      soup: {
+        note: "2인분 이상 주문 시 전골냄비 조리 가능 (공기밥 별도)",
+        takeoutEligible: true,
+        items: [
+          { name: "동태탕", price: 13000 },
+          { name: "알탕", price: 14000, tag: "인기" },
+          { name: "대구매운탕", price: 15000 },
+          { name: "대구맑은탕", price: 15000 },
+          { name: "대구머리탕", price: 15000 },
+          { name: "아구매운탕", price: 16000 },
+          { name: "아구맑은탕", price: 16000 },
+          { name: "알 추가", price: 7000, noDiscount: true, sub: "사리 추가" },
+          { name: "곤이 추가", price: 5000, noDiscount: true, sub: "사리 추가" }
+        ]
+      },
+      braised: {
+        note: "밥도둑 양념이 깊게 밴 생선조림 메뉴입니다.",
+        takeoutEligible: true,
+        items: [
+          { name: "김치고등어", price: 15000, tag: "추천" },
+          { name: "무고등어", price: 14000 },
+          { name: "갈치조림", price: 14000 },
+          { name: "코다리조림", price: 14000 }
+        ]
+      },
+      special: {
+        note: "부담 없이 즐기기 좋은 별미 한 끼입니다.",
+        takeoutEligible: true,
+        items: [
+          { name: "순두부찌개", price: 10000 },
+          { name: "뚝배기불고기", price: 12000 },
+          { name: "알밥", price: 9000 }
+        ]
+      },
+      drink: {
+        note: "식사와 곁들이기 좋은 주류 및 음료입니다. (주류·음료는 포장 할인 제외)",
+        takeoutEligible: false,
+        items: [
+          { name: "소주", price: 5000, noDiscount: true },
+          { name: "맥주", price: 5000, noDiscount: true },
+          { name: "청하", price: 6000, noDiscount: true },
+          { name: "막걸리", price: 4000, noDiscount: true },
+          { name: "음료수", price: 2000, noDiscount: true }
+        ]
+      }
+    };
+
+    let currentCat = "grill";
+    let takeoutMode = false;
+
+    const tabsEl = document.getElementById("menu-tabs");
+    const gridEl = document.getElementById("menu-grid");
+    const noteEl = document.getElementById("menu-note");
+    const takeoutCheck = document.getElementById("takeout-check");
+
+    function won(n) {
+      return n.toLocaleString("ko-KR") + "원";
+    }
+
+    function renderMenu() {
+      const cat = MENU_DATA[currentCat];
+      noteEl.textContent = cat.note;
+      gridEl.innerHTML = cat.items.map(item => {
+        const discounted = takeoutMode && cat.takeoutEligible && !item.noDiscount;
+        const finalPrice = discounted ? Math.max(0, item.price - 2000) : item.price;
+        return `
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">
+                ${item.name}
+                ${item.tag ? `<span class="menu-item-tag">${item.tag}</span>` : ""}
+              </div>
+              ${item.sub ? `<div class="menu-item-sub">${item.sub}</div>` : ""}
+            </div>
+            <div class="menu-price">
+              ${discounted ? `<del>${won(item.price)}</del>` : ""}
+              ${won(finalPrice)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      currentCat = btn.dataset.cat;
+      tabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderMenu();
+    });
+
+    takeoutCheck.addEventListener("change", () => {
+      takeoutMode = takeoutCheck.checked;
+      renderMenu();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
