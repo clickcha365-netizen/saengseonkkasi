@@ -407,6 +407,37 @@
       margin: 0;
     }
 
+    /* Naver order CTA */
+    .menu-order {
+      display: flex;
+      margin: 0 0 6px;
+    }
+    .menu-order .btn-outline {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: #fff;
+      font-size: 0.97rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .menu-order .btn-outline:hover {
+      background: var(--navy-2);
+      border-color: var(--navy-2);
+    }
+    .menu-order-sub {
+      margin: 0 2px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .menu-note {
       background: var(--surface-soft);
       border-radius: 12px;
@@ -683,6 +714,11 @@
           <span>포장 할인가 보기 (-2,000원)</span>
         </label>
       </div>
+
+      <div class="menu-order">
+        <a class="btn-outline" href="https://m.booking.naver.com/order/bizes/68028/items/4265634?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">🛒 네이버에서 메뉴 · 바로 주문하기</a>
+      </div>
+      <p class="menu-order-sub">네이버 주문에서 포장 · 매장 주문을 바로 할 수 있어요</p>
 
       <div class="menu-note" id="menu-note">
         노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.
