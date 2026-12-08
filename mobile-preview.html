@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>모바일 확인용 임시 페이지</title>
 <style>
-  body { margin:0; padding:20px; background:#e9e5de; font-family:sans-serif; display:flex; gap:24px; align-items:flex-start; }
+  body { margin:0; padding:16px; background:#e9e5de; font-family:sans-serif; display:flex; gap:20px; align-items:flex-start; }
   .phone { background:#fff; border-radius:26px; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
   .label { font-size:12px; color:#555; text-align:center; margin-bottom:6px; }
   iframe { border:0; display:block; border-radius:18px; background:#fff; }
@@ -12,12 +12,30 @@
 </head>
 <body>
   <div>
-    <div class="label">iPhone 390 x 844</div>
-    <div class="phone"><iframe src="https://kkasi.kr/" width="390" height="844" title="kkasi mobile 390"></iframe></div>
+    <div class="label">iPhone 390: CTA 위치</div>
+    <div class="phone"><iframe id="f1" src="https://kkasi.kr/" width="390" height="844" title="kkasi mobile 390"></iframe></div>
   </div>
   <div>
-    <div class="label">Android 360 x 800</div>
-    <div class="phone"><iframe src="https://kkasi.kr/" width="360" height="800" title="kkasi mobile 360"></iframe></div>
+    <div class="label">iPhone 390: 아이폰 안내 모달</div>
+    <div class="phone"><iframe id="f2" src="https://kkasi.kr/" width="390" height="844" title="kkasi mobile modal"></iframe></div>
   </div>
+  <script>
+    function gotoBtn(f) {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        var el = d.getElementById("save-app-btn");
+        if (!el) return;
+        w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 60);
+      } catch (e) { document.title = "err:" + e.message; }
+    }
+    var f1 = document.getElementById("f1");
+    var f2 = document.getElementById("f2");
+    f1.addEventListener("load", function () { setTimeout(function () { gotoBtn(f1); }, 400); });
+    f2.addEventListener("load", function () {
+      setTimeout(function () {
+        try { f2.contentWindow.showSaveModal("ios"); } catch (e) { document.title = "err:" + e.message; }
+      }, 600);
+    });
+  </script>
 </body>
 </html>
