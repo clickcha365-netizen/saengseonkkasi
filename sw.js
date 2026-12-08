@@ -2,8 +2,8 @@
    - 설치 가능한 앱(홈 화면 추가) 조건을 채우기 위한 최소 구성
    - 평소에는 네트워크에서 그대로 받아와 항상 최신 메뉴를 보여주고,
      연결이 끊겼을 때만 마지막으로 받아 둔 화면을 보여줍니다. */
-const CACHE_NAME = "kkasi-shell-v1";
-const PRECACHE = ["/", "/manifest.json", "/images/icon-192.png"];
+const CACHE_NAME = "kkasi-shell-v2";
+const PRECACHE = ["/", "/manifest.json", "/images/icon-192.png?v=2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
