@@ -1145,8 +1145,9 @@
           { name: "대구머리탕", price: 15000 },
           { name: "아구매운탕", price: 16000, photo: "agu-maeuntang.jpg", alt: "생선까시 아구매운탕 – 얼큰한 국물의 아구 매운탕" },
           { name: "아구맑은탕", price: 16000, photo: "agu-malgeuntang.jpg", alt: "생선까시 아구맑은탕 – 맑고 시원한 아구탕" },
-          { name: "알 추가", price: 7000, noDiscount: true, sub: "사리 추가", photo: "al-add.jpg", alt: "생선까시 알 추가 – 탕에 넣어 드시는 대구 알" },
-          { name: "곤이 추가", price: 5000, noDiscount: true, sub: "사리 추가", photo: "goni-add.jpg", alt: "생선까시 곤이 추가 – 탕에 넣어 드시는 대구 곤이" }
+          // 사진 파일명(al-add / goni-add)은 실제 내용과 반대이므로 이름을 신뢰하지 말 것: al-add.jpg = 곤이, goni-add.jpg = 알
+          { name: "알 추가", price: 7000, noDiscount: true, sub: "사리 추가", photo: "goni-add.jpg", alt: "생선까시 알 추가 – 탕에 넣어 드시는 대구 알" },
+          { name: "곤이 추가", price: 5000, noDiscount: true, sub: "사리 추가", photo: "al-add.jpg", alt: "생선까시 곤이 추가 – 탕에 넣어 드시는 대구 곤이" }
         ]
       },
       braised: {
