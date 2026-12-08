@@ -1201,7 +1201,7 @@
         const finalPrice = discounted ? Math.max(0, item.price - 2000) : item.price;
         const thumb = item.photo
           ? `<div class="menu-thumb">
-               <img src="images/menu/${item.photo}" alt="${item.alt || item.name}" loading="lazy" decoding="async" width="84" height="84" />
+               <img src="images/menu/thumb/${item.photo}" srcset="images/menu/thumb/${item.photo} 320w, images/menu/${item.photo} 640w" sizes="(min-width: 680px) 84px, 78px" alt="${item.alt || item.name}" loading="lazy" decoding="async" width="84" height="84" />
                <span class="menu-thumb-zoom" aria-hidden="true">🔍</span>
              </div>`
           : "";
