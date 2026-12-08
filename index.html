@@ -459,6 +459,11 @@
       color: var(--muted);
       margin-bottom: 12px;
     }
+    .menu-photo-hint {
+      margin: -2px 2px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
     .menu-grid {
       display: grid;
@@ -475,11 +480,69 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .menu-item.is-photo {
+      padding: 9px 13px 9px 9px;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+    .menu-item.is-photo:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: 0 6px 18px rgba(20, 40, 60, 0.09);
+    }
+    .menu-item.is-photo:active { transform: scale(0.995); }
+    .menu-item.is-photo:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .menu-thumb {
+      position: relative;
+      flex: none;
+      width: 78px;
+      height: 78px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+    @media (min-width: 680px) {
+      .menu-thumb { width: 84px; height: 84px; }
+    }
+    .menu-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .menu-item.is-photo:hover .menu-thumb img { transform: scale(1.06); }
+    .menu-thumb-zoom {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(14, 24, 34, 0.62);
+      color: #fff;
+      font-size: 0.66rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .menu-item-body {
+      flex: 1;
+      min-width: 0;
     }
     .menu-item-name {
       font-weight: 700;
@@ -506,7 +569,73 @@
       font-size: 1rem;
       white-space: nowrap;
       text-align: right;
+      margin-left: auto;
     }
+
+    /* 메뉴 사진 크게 보기 (라이트박스) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(8, 14, 20, 0.9);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-figure {
+      margin: 0;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+    .lightbox-figure img {
+      display: block;
+      margin: 0 auto;
+      width: auto;
+      max-width: 100%;
+      max-height: min(74vh, 640px);
+      border-radius: 16px;
+      background: #1b2027;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #f1f3f5;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .lightbox-caption small {
+      display: block;
+      margin-top: 3px;
+      color: rgba(241, 243, 245, 0.72);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.26); }
     .menu-price del {
       display: block;
       font-size: 0.76rem;
@@ -945,6 +1074,7 @@
       <div class="menu-note" id="menu-note">
         노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.
       </div>
+      <p class="menu-photo-hint">📷 사진이 있는 메뉴는 눌러서 크게 볼 수 있어요</p>
 
       <div class="menu-grid" id="menu-grid"></div>
     </section>
@@ -973,6 +1103,15 @@
     </footer>
   </main>
 
+  <!-- 메뉴 사진 크게 보기 -->
+  <div class="lightbox" id="menu-lightbox" role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기" aria-hidden="true">
+    <button type="button" class="lightbox-close" aria-label="닫기">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="" />
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
   <!-- 홈 화면 즐겨찾기 추가 안내 모달 -->
   <div class="modal-backdrop" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" aria-hidden="true">
     <div class="modal" id="save-modal-card"></div>
@@ -984,12 +1123,12 @@
         note: "노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.",
         takeoutEligible: true,
         items: [
-          { name: "고등어구이", price: 14000, tag: "인기" },
-          { name: "삼치구이", price: 14000 },
-          { name: "특삼치구이", price: 16000, tag: "추천" },
-          { name: "임연수구이", price: 15000 },
-          { name: "갈치구이", price: 14000 },
-          { name: "대물삼치", price: 23000, sub: "큼직한 사이즈" },
+          { name: "고등어구이", price: 14000, tag: "인기", photo: "mackerel-gui.jpg", alt: "생선까시 고등어구이 – 노릇하게 구운 고등어와 정갈한 밑반찬" },
+          { name: "삼치구이", price: 14000, photo: "samchi-gui.jpg", alt: "생선까시 삼치구이 – 담백하게 구운 삼치와 밑반찬" },
+          { name: "특삼치구이", price: 16000, tag: "추천", photo: "special-samchi-gui.jpg", alt: "생선까시 특삼치구이 – 두툼하게 구운 특삼치와 밑반찬" },
+          { name: "임연수구이", price: 15000, photo: "imyeonsu-gui.jpg", alt: "생선까시 임연수구이 – 기름기 오른 임연수구이 한 접시" },
+          { name: "갈치구이", price: 14000, photo: "galchi-gui.jpg", alt: "생선까시 갈치구이 – 노릇하게 구운 갈치와 밑반찬" },
+          { name: "대물삼치", price: 23000, sub: "큼직한 사이즈", photo: "daemul-samchi.jpg", alt: "생선까시 대물삼치 – 1kg이 넘는 큼직한 삼치구이" },
           { name: "대물반마리삼치", price: 14000 }
         ]
       },
@@ -997,13 +1136,13 @@
         note: "2인분 이상 주문 시 전골냄비 조리 가능 (공기밥 별도)",
         takeoutEligible: true,
         items: [
-          { name: "동태탕", price: 13000 },
-          { name: "알탕", price: 14000, tag: "인기" },
+          { name: "동태탕", price: 13000, photo: "dongtae-tang.jpg", alt: "생선까시 동태탕 – 얼큰하게 끓여 낸 동태탕" },
+          { name: "알탕", price: 14000, tag: "인기", photo: "al-tang.jpg", alt: "생선까시 알탕 – 통통한 알과 채소를 넣은 알탕" },
           { name: "대구매운탕", price: 15000 },
           { name: "대구맑은탕", price: 15000 },
           { name: "대구머리탕", price: 15000 },
-          { name: "아구매운탕", price: 16000 },
-          { name: "아구맑은탕", price: 16000 },
+          { name: "아구매운탕", price: 16000, photo: "agu-maeuntang.jpg", alt: "생선까시 아구매운탕 – 얼큰한 국물의 아구 매운탕" },
+          { name: "아구맑은탕", price: 16000, photo: "agu-malgeuntang.jpg", alt: "생선까시 아구맑은탕 – 맑고 시원한 아구탕" },
           { name: "알 추가", price: 7000, noDiscount: true, sub: "사리 추가" },
           { name: "곤이 추가", price: 5000, noDiscount: true, sub: "사리 추가" }
         ]
@@ -1012,9 +1151,9 @@
         note: "밥도둑 양념이 깊게 밴 생선조림 메뉴입니다.",
         takeoutEligible: true,
         items: [
-          { name: "김치고등어", price: 15000, tag: "추천" },
-          { name: "무고등어", price: 14000 },
-          { name: "갈치조림", price: 14000 },
+          { name: "김치고등어", price: 15000, tag: "추천", photo: "kimchi-mackerel.jpg", alt: "생선까시 김치고등어 – 칼칼한 김치와 함께 조린 고등어" },
+          { name: "무고등어", price: 14000, photo: "mu-mackerel.jpg", alt: "생선까시 무고등어 – 무를 넣고 자작하게 조린 고등어" },
+          { name: "갈치조림", price: 14000, photo: "galchi-jorim.jpg", alt: "생선까시 갈치조림 – 양념이 깊게 밴 갈치조림" },
           { name: "코다리조림", price: 14000 }
         ]
       },
@@ -1022,20 +1161,20 @@
         note: "부담 없이 즐기기 좋은 별미 한 끼입니다. (알밥은 포장 할인 제외)",
         takeoutEligible: true,
         items: [
-          { name: "순두부찌개", price: 10000 },
-          { name: "뚝배기불고기", price: 12000 },
-          { name: "알밥", price: 9000, noDiscount: true }
+          { name: "순두부찌개", price: 10000, photo: "sundubu-jjigae.jpg", alt: "생선까시 순두부찌개 – 뚝배기에 끓여 낸 순두부찌개" },
+          { name: "뚝배기불고기", price: 12000, photo: "ttukbaegi-bulgogi.jpg", alt: "생선까시 뚝배기불고기 – 뚝배기에 끓여 낸 불고기" },
+          { name: "알밥", price: 9000, noDiscount: true, photo: "al-bap.jpg", alt: "생선까시 알밥 – 알과 채소를 올린 알밥" }
         ]
       },
       drink: {
         note: "식사와 곁들이기 좋은 주류 및 음료입니다. (주류·음료는 포장 할인 제외)",
         takeoutEligible: false,
         items: [
-          { name: "소주", price: 5000, noDiscount: true },
+          { name: "소주", price: 5000, noDiscount: true, photo: "soju.jpg", alt: "생선까시에서 함께 드실 수 있는 소주" },
           { name: "맥주", price: 5000, noDiscount: true },
           { name: "청하", price: 6000, noDiscount: true },
           { name: "막걸리", price: 4000, noDiscount: true },
-          { name: "음료수", price: 2000, noDiscount: true }
+          { name: "음료수", price: 2000, noDiscount: true, photo: "drink.jpg", alt: "생선까시 음료수 – 콜라·사이다" }
         ]
       }
     };
@@ -1058,27 +1197,79 @@
       gridEl.innerHTML = cat.items.map(item => {
         const discounted = takeoutMode && cat.takeoutEligible && !item.noDiscount;
         const finalPrice = discounted ? Math.max(0, item.price - 2000) : item.price;
-        return `
-          <div class="menu-item">
-            <div>
+        const thumb = item.photo
+          ? `<div class="menu-thumb">
+               <img src="images/menu/${item.photo}" alt="${item.alt || item.name}" loading="lazy" decoding="async" width="84" height="84" />
+               <span class="menu-thumb-zoom" aria-hidden="true">🔍</span>
+             </div>`
+          : "";
+        const body = `
+            <div class="menu-item-body">
               <div class="menu-item-name">
                 ${item.name}
                 ${item.tag ? `<span class="menu-item-tag">${item.tag}</span>` : ""}
               </div>
               ${item.sub ? `<div class="menu-item-sub">${item.sub}</div>` : ""}
-            </div>
+            </div>`;
+        const price = `
             <div class="menu-price">
               ${discounted ? `<del>${won(item.price)}</del>` : ""}
               ${won(finalPrice)}
-            </div>
-          </div>
-        `;
+            </div>`;
+        if (item.photo) {
+          return `<button type="button" class="menu-item is-photo" data-photo="images/menu/${item.photo}" data-name="${item.name}" data-price="${finalPrice}" data-original="${item.price}" data-alt="${item.alt || item.name}" aria-label="${item.name} 사진 크게 보기">
+              ${thumb}${body}${price}
+            </button>`;
+        }
+        return `<div class="menu-item">${body}${price}</div>`;
       }).join("");
     }
+
+    /* ---------- 메뉴 사진 크게 보기 (라이트박스) ---------- */
+    const lightbox = document.getElementById("menu-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCap = document.getElementById("lightbox-caption");
+    let lightboxReturnFocus = null;
+
+    function openLightbox(btn) {
+      const price = Number(btn.dataset.price) || 0;
+      lightboxReturnFocus = btn;
+      lightboxImg.src = btn.dataset.photo;
+      lightboxImg.alt = btn.dataset.alt || btn.dataset.name;
+      lightboxCap.innerHTML = `<strong>${btn.dataset.name}</strong><small>${won(price)}</small>`;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      const closeBtn = lightbox.querySelector(".lightbox-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains("open")) return;
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lightboxReturnFocus && lightboxReturnFocus.focus) lightboxReturnFocus.focus();
+      lightboxReturnFocus = null;
+    }
+
+    gridEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".menu-item.is-photo");
+      if (btn) openLightbox(btn);
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox || e.target.closest(".lightbox-close")) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
 
     tabsEl.addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
+      closeLightbox();
       currentCat = btn.dataset.cat;
       tabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
       renderMenu();
