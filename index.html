@@ -38,12 +38,20 @@
       "addressRegion": "서울특별시",
       "addressCountry": "KR"
     },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "10:00",
-      "closes": "22:00"
-    }
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday"],
+        "opens": "10:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Thursday","Friday","Saturday"],
+        "opens": "10:00",
+        "closes": "23:59"
+      }
+    ]
   }
   </script>
   <style>
@@ -270,9 +278,15 @@
       margin-bottom: 2px;
     }
     .info-pill span {
+      display: block;
       font-size: 0.96rem;
       font-weight: 700;
     }
+    .info-pill .hours-line {
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+    .info-pill .hours-line + .hours-line { margin-top: 2px; }
 
     /* Section */
     section { margin-top: 34px; }
@@ -694,6 +708,10 @@
       color: var(--muted);
       font-weight: 600;
     }
+    .loc-list .hours-sub {
+      display: inline-block;
+      padding-left: 72px;
+    }
     .map-btns {
       display: flex;
       flex-wrap: wrap;
@@ -974,7 +992,8 @@
         <div class="ico">🕙</div>
         <div>
           <strong>영업시간</strong>
-          <span>오전 10:00 ~ 오후 10:00</span>
+          <span class="hours-line">일·월·화·수 오전 10:00 ~ 오후 10:00</span>
+          <span class="hours-line">목·금·토 오전 10:00 ~ 밤 12:00</span>
         </div>
       </div>
       <div class="info-pill">
@@ -1088,7 +1107,7 @@
         <ul class="loc-list">
           <li><strong>주소</strong> 서울 노원구 동일로191가길 22, 1층 (공릉동 379-25)</li>
           <li><strong>교통</strong> 지하철 7호선 공릉역 도보 약 3분</li>
-          <li><strong>영업시간</strong> 매일 오전 10:00 ~ 오후 10:00</li>
+          <li><strong>영업시간</strong> 연중무휴 · 일·월·화·수 오전 10:00 ~ 오후 10:00<br /><span class="hours-sub">목·금·토 오전 10:00 ~ 밤 12:00</span></li>
           <li><strong>전화</strong> <a href="tel:02-977-9293">02-977-9293</a></li>
         </ul>
         <div class="map-btns">
