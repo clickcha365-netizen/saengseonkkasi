@@ -23,36 +23,312 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="생선까시" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "생선까시",
-    "description": "서울 노원구 공릉동 생선구이 전문점. 생선구이·탕·조림과 밀키트 포장.",
-    "servesCuisine": "한식, 생선구이",
-    "priceRange": "₩₩",
-    "telephone": "+82-2-977-9293",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "동일로191가길 22, 1층",
-      "addressLocality": "노원구",
-      "addressRegion": "서울특별시",
-      "addressCountry": "KR"
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://kkasi.kr/#restaurant",
+  "name": "생선까시",
+  "url": "https://kkasi.kr/",
+  "image": "https://kkasi.kr/images/hero-mackerel.jpg",
+  "description": "서울 노원구 공릉동 생선구이 전문점. 생선구이·탕·조림과 밀키트 포장.",
+  "telephone": "+82-2-977-9293",
+  "servesCuisine": [
+    "한식",
+    "생선구이",
+    "생선조림",
+    "탕"
+  ],
+  "priceRange": "₩₩",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "동일로191가길 22, 1층 (공릉동 379-25)",
+    "addressLocality": "노원구",
+    "addressRegion": "서울특별시",
+    "addressCountry": "KR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 37.6259,
+    "longitude": 127.0714
+  },
+  "hasMap": "https://m.place.naver.com/restaurant/19867567/home",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "opens": "10:00",
+      "closes": "22:00"
     },
-    "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "23:59"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/kkasi365/",
+    "https://m.place.naver.com/restaurant/19867567/home"
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.31",
+    "ratingCount": 1251,
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "생선까시 전체 메뉴",
+    "description": "모든 메뉴 밀키트 포장 가능. 포장 주문 시 전품목 2,000원 할인(알밥·주류·음료·사리 추가 제외). 탕류는 2인분 이상 주문 시 전골냄비로 조리.",
+    "inLanguage": "ko",
+    "hasMenuSection": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday"],
-        "opens": "10:00",
-        "closes": "22:00"
+        "@type": "MenuSection",
+        "name": "담백한 구이류",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "고등어구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "삼치구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "특삼치구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "임연수구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "갈치구이",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "대물삼치",
+            "offers": {
+              "@type": "Offer",
+              "price": "23000",
+              "priceCurrency": "KRW"
+            },
+            "description": "1kg이 넘는 큼직한 삼치구이"
+          },
+          {
+            "@type": "MenuItem",
+            "name": "대물반마리삼치",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       },
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Thursday","Friday","Saturday"],
-        "opens": "10:00",
-        "closes": "23:59"
+        "@type": "MenuSection",
+        "name": "시원한 탕류",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "동태탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "13000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "알탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "대구매운탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "대구맑은탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "대구머리탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "아구매운탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "아구맑은탕",
+            "offers": {
+              "@type": "Offer",
+              "price": "16000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "알 추가",
+            "offers": {
+              "@type": "Offer",
+              "price": "7000",
+              "priceCurrency": "KRW"
+            },
+            "description": "사리 추가"
+          },
+          {
+            "@type": "MenuItem",
+            "name": "곤이 추가",
+            "offers": {
+              "@type": "Offer",
+              "price": "5000",
+              "priceCurrency": "KRW"
+            },
+            "description": "사리 추가"
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "맛있는 조림류",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "김치고등어",
+            "offers": {
+              "@type": "Offer",
+              "price": "15000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "무고등어",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "갈치조림",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "코다리조림",
+            "offers": {
+              "@type": "Offer",
+              "price": "14000",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "MenuSection",
+        "name": "별미",
+        "hasMenuItem": [
+          {
+            "@type": "MenuItem",
+            "name": "순두부찌개",
+            "offers": {
+              "@type": "Offer",
+              "price": "10000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "뚝배기불고기",
+            "offers": {
+              "@type": "Offer",
+              "price": "12000",
+              "priceCurrency": "KRW"
+            }
+          },
+          {
+            "@type": "MenuItem",
+            "name": "알밥",
+            "offers": {
+              "@type": "Offer",
+              "price": "9000",
+              "priceCurrency": "KRW"
+            }
+          }
+        ]
       }
     ]
   }
+}
   </script>
   <style>
     :root {
