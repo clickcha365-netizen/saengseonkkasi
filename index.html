@@ -28,6 +28,7 @@
   "@type": "Restaurant",
   "@id": "https://kkasi.kr/#restaurant",
   "name": "생선까시",
+  "foundingDate": "2014-08",
   "url": "https://kkasi.kr/",
   "image": "https://kkasi.kr/images/hero-mackerel.jpg",
   "description": "서울 노원구 공릉동 생선구이 전문점. 생선구이·탕·조림과 밀키트 포장.",
@@ -658,6 +659,106 @@
       justify-content: center;
       gap: 6px;
       padding: 11px 18px;
+    }
+
+    /* Since 2014 · 매장 이야기 */
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .history-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: var(--navy);
+    }
+    .history-shot {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .history-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .history-shot.now img { object-position: 50% 52%; }
+    .history-year {
+      position: absolute;
+      left: 9px;
+      bottom: 9px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(20, 40, 60, 0.8);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .history-year.past { background: rgba(200, 109, 45, 0.92); }
+    .history-body { padding: 17px 18px 18px; }
+    @media (min-width: 780px) {
+      .history-body {
+        display: grid;
+        grid-template-columns: 1.12fr 1fr;
+        gap: 28px;
+        padding: 22px 24px 22px;
+      }
+    }
+    .history-lead {
+      margin: 0;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+    }
+    .history-lead strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .history-timeline {
+      list-style: none;
+      margin: 15px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @media (min-width: 780px) { .history-timeline { margin-top: 2px; } }
+    .history-timeline li {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .history-timeline li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .history-timeline .when {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+    .history-note {
+      grid-column: 1 / -1;
+      margin: 15px 0 0;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--muted);
     }
 
     /* Menu Controls */
@@ -1471,6 +1572,40 @@
             <h3>2인분 이상 전골냄비 &amp; 전품목 포장 할인</h3>
             <p>탕류는 2인분 이상 주문 시 전골냄비로 조리해 드리며, 전 메뉴 밀키트 포장 시 2,000원 할인 혜택을 드립니다.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Since 2014 · 매장 이야기 -->
+    <section id="history">
+      <div class="sec-head">
+        <h2>🏮 2014년부터 이어온 자리</h2>
+        <p class="sec-sub">생선구이 청아라에서 생선까시까지, 공릉동 한자리</p>
+      </div>
+      <div class="history-card">
+        <div class="history-pair">
+          <figure class="history-shot past">
+            <img src="images/history-2015-cheongoara.jpg" alt="2015년 9월, '생선구이 청아라' 간판을 달고 있던 지금의 생선까시 자리 매장 정면" loading="lazy" />
+            <figcaption class="history-year past">2015.09</figcaption>
+          </figure>
+          <figure class="history-shot now">
+            <img src="images/photo1.jpg" alt="지금의 생선까시 매장 정면" loading="lazy" />
+            <figcaption class="history-year">지금</figcaption>
+          </figure>
+        </div>
+        <div class="history-body">
+          <p class="history-lead">
+            2014년 8월, 지금의 이 자리에서 <strong>'생선구이 청아라'</strong>라는 이름으로 문을 열었습니다.
+            이름은 '생선까시'로 바뀌었지만, 이 자리에서 매일 생선을 굽는 일은 12년 넘게 그대로 이어지고 있습니다.
+          </p>
+          <ul class="history-timeline">
+            <li><span class="when">2014.08</span><span>공릉동 지금의 자리에서 '생선구이 청아라'로 문을 열었습니다</span></li>
+            <li><span class="when">2015.09</span><span>그 시절 매장 정면 모습 (왼쪽 사진 · 카카오맵 로드뷰)</span></li>
+            <li><span class="when">오늘</span><span>'생선까시' — 같은 자리에서 오늘도 생선을 굽습니다</span></li>
+          </ul>
+          <p class="history-note">
+            왼쪽 사진은 2015년 9월 카카오맵 로드뷰에 남아 있던 '생선구이 청아라' 시절 매장 정면이고, 오른쪽은 지금의 생선까시 매장입니다.
+          </p>
         </div>
       </div>
     </section>
