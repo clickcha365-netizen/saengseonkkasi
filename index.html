@@ -671,10 +671,14 @@
     }
     .history-pair {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 3px;
       background: var(--navy);
     }
+    @media (min-width: 560px) {
+      .history-pair { grid-template-columns: 1fr 1fr; }
+    }
+    #history { scroll-margin-top: 76px; }
     .history-shot {
       position: relative;
       margin: 0;
