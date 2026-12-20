@@ -1107,6 +1107,92 @@
       font-weight: 700;
     }
 
+    /* 네이버 알림받기 서비스 배너 */
+    .naver-alert {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, #03c75a 45%, var(--line));
+      background: linear-gradient(135deg, color-mix(in srgb, #03c75a 14%, var(--surface)) 0%, var(--surface) 70%);
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 760px) {
+      .naver-alert {
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+      }
+    }
+    .naver-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #03c75a;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 9px;
+    }
+    .naver-alert-title {
+      margin: 0 0 8px;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+    .naver-alert-perks {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .naver-alert-perks li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .naver-alert-perks li strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .naver-alert-note {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .naver-alert-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #03c75a;
+      color: #fff;
+      font-size: 0.97rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(3, 199, 90, 0.24);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .naver-alert-btn:hover { background: #02b351; }
+    .naver-alert-btn:active { transform: scale(0.98); }
+
     /* 홈 화면에 즐겨찾기 추가 CTA */
     .save-app {
       margin-top: 16px;
@@ -1517,6 +1603,20 @@
       <div class="hero-media">
         <img src="images/hero-mackerel.jpg" alt="생선까시 노릇하게 구운 고등어구이와 정갈한 반찬" />
       </div>
+    </div>
+
+    <!-- 네이버 알림받기 서비스 -->
+    <div class="naver-alert" role="region" aria-labelledby="naver-alert-title">
+      <div class="naver-alert-body">
+        <span class="naver-alert-badge">🔔 네이버 알림받기 서비스</span>
+        <h2 class="naver-alert-title" id="naver-alert-title">네이버 알림받고 방문하시면 서비스 혜택</h2>
+        <ul class="naver-alert-perks">
+          <li>2인 이상 방문 시 <strong>음료 1병</strong> 서비스</li>
+          <li>3인 이상 방문 시 <strong>알밥 1개</strong> 서비스</li>
+        </ul>
+        <p class="naver-alert-note">홀 식사 1인 1메뉴 주문 시 · 테이블당 1매</p>
+      </div>
+      <a class="naver-alert-btn" href="https://m.place.naver.com/restaurant/19867567/home" target="_blank" rel="noopener">🔔 네이버 알림받기 · 쿠폰 받기</a>
     </div>
 
     <!-- 홈 화면에 즐겨찾기 추가 -->
