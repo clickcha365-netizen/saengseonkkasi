@@ -2218,7 +2218,7 @@
     let qrAutoTimer = null;
 
     function targetUrl() {
-      return SITE_URL + (QR_MODE ? "?qr=1" : "");
+      return QR_MODE ? SITE_URL + "/?qr=1" : SITE_URL;
     }
 
     function qrAutoHidden() {

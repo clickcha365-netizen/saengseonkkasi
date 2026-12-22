@@ -27,7 +27,7 @@
   const install = q.get("install") === "1";
   const hide = q.get("hide") === "1";
   fetch("/?qr=1").then(r => r.text()).then(html => {
-    const inject = `<script>Object.defineProperty(navigator,'userAgent',{get:()=>${JSON.stringify(ua)}});<\/script>`;
+    const inject = `<script>window.__errs=[];window.addEventListener("error",e=>window.__errs.push(String(e.message)));window.addEventListener("unhandledrejection",e=>window.__errs.push(String(e.reason)));Object.defineProperty(navigator,'userAgent',{get:()=>${JSON.stringify(ua)}});<\/script>`;
     let doc = html.replace("<head>", "<head>" + inject + '<base href="https://kkasi.kr/">');
     // about:srcdoc에는 ?qr=1 검색어가 없으므로 QR_MODE만 테스트용으로 고정
     doc = doc.replace('const QR_MODE = new URLSearchParams(location.search).get("qr") === "1";', "const QR_MODE = true;");
