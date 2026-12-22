@@ -27,9 +27,9 @@
       setTimeout(() => {
         const d = ifr.contentDocument, w = ifr.contentWindow;
         const jump = id => { const el = d.getElementById(id); return el ? el.getBoundingClientRect().top + w.scrollY : 0; };
-        if (scroll === "menu") w.scrollTo(0, jump("menu") - 70);
-        else if (scroll === "menu2") w.scrollTo(0, jump("menu") + 190);
-        else if (scroll === "menu3") w.scrollTo(0, jump("menu") + 560);
+        if (scroll === "menu") w.scrollTo(0, jump("menu") - 90);
+        else if (scroll === "menu2") w.scrollTo(0, jump("menu") + 400);
+        else if (scroll === "menu3") w.scrollTo(0, jump("menu") + 760);
         else if (scroll === "history") w.scrollTo(0, jump("history") - 90);
         else if (scroll === "loc") w.scrollTo(0, jump("location") - 90);
         const cw = d.documentElement.clientWidth;
