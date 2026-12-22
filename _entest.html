@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>kkasi EN mobile test harness (temporary)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #d9d9d9; }
+  #f { display: block; border: 0; width: 390px; height: 844px; background: #fff; }
+  #note { position: fixed; left: 400px; top: 8px; font: 12px/1.5 sans-serif; color: #333; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<iframe id="f" width="390" height="844" title="mobile test"></iframe>
+<article id="note">loading...</article>
+<script>
+  const q = new URLSearchParams(location.search);
+  const lang = q.get("lang") || "en";
+  const scroll = q.get("scroll") || "top";
+  const qr = q.get("qr") === "1";
+  const ua = "Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
+  const ifr = document.getElementById("f");
+  fetch("/?v=" + Date.now()).then(r => r.text()).then(html => {
+    let doc = html.replace("<head>", "<head><base href=\"https://kkasi.kr/\">" + (qr ? `<script>Object.defineProperty(navigator,'userAgent',{get:()=>${JSON.stringify(ua)}});<\/script>` : ""));
+    doc = doc.replace('(new URLSearchParams(location.search).get("lang") || "")', JSON.stringify(lang));
+    if (qr) doc = doc.replace('const QR_MODE = new URLSearchParams(location.search).get("qr") === "1";', 'const QR_MODE = true;');
+    ifr.addEventListener("load", () => {
+      setTimeout(() => {
+        const d = ifr.contentDocument, w = ifr.contentWindow;
+        const jump = id => { const el = d.getElementById(id); return el ? el.getBoundingClientRect().top + w.scrollY : 0; };
+        if (scroll === "menu") w.scrollTo(0, jump("menu") - 70);
+        else if (scroll === "menu2") w.scrollTo(0, jump("menu") + 190);
+        else if (scroll === "menu3") w.scrollTo(0, jump("menu") + 560);
+        else if (scroll === "history") w.scrollTo(0, jump("history") - 90);
+        else if (scroll === "loc") w.scrollTo(0, jump("location") - 90);
+        const cw = d.documentElement.clientWidth;
+        const over = [];
+        d.querySelectorAll("body *").forEach(el => { const r = el.getBoundingClientRect(); if (r.width > 0 && (r.right > cw + 1 || r.left < -1)) over.push(el.tagName + "." + (el.className || "") + " [" + Math.round(r.left) + "," + Math.round(r.right) + "]"); });
+        const box = el => { const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom)]; };
+        document.getElementById("note").textContent = JSON.stringify({
+          lang: d.documentElement.lang, title: d.title.slice(0, 60), scrollWidth: d.documentElement.scrollWidth, clientWidth: cw,
+          over, topbar: box(d.querySelector(".topbar")), brand: box(d.querySelector(".brand")), langSwitch: box(d.querySelector(".lang-switch")), nav: box(d.querySelector(".nav-links"))
+        }, null, 1);
+      }, 700);
+    }, { once: true });
+    ifr.srcdoc = doc;
+    document.getElementById("note").textContent = "lang=" + lang + " scroll=" + scroll + " qr=" + qr + " · 390x844 iframe 렌더링 중...";
+  });
+</script>
+</body>
+</html>
