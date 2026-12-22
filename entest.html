@@ -22,7 +22,10 @@
   fetch("/?v=" + Date.now()).then(r => r.text()).then(html => {
     let doc = html.replace("<head>", "<head><base href=\"https://kkasi.kr/\">" + (qr ? `<script>Object.defineProperty(navigator,'userAgent',{get:()=>${JSON.stringify(ua)}});<\/script>` : ""));
     doc = doc.replace('(new URLSearchParams(location.search).get("lang") || "")', JSON.stringify(lang));
-    if (qr) doc = doc.replace('const QR_MODE = new URLSearchParams(location.search).get("qr") === "1";', 'const QR_MODE = true;');
+    if (qr) {
+      doc = doc.replace('const QR_MODE = new URLSearchParams(location.search).get("qr") === "1";', 'const QR_MODE = true;');
+      doc = doc.replace('const QR_HIDE_KEY = "kkasi_qr_home_add_hide_v1";', 'const QR_HIDE_KEY = "kkasi_qr_home_add_hide_v1_entest";');
+    }
     ifr.addEventListener("load", () => {
       setTimeout(() => {
         const d = ifr.contentDocument, w = ifr.contentWindow;
