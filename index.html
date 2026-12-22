@@ -421,6 +421,66 @@
       color: var(--muted);
     }
     .nav-links a:hover { color: var(--accent); }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* KR | EN language switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      flex: none;
+    }
+    .lang-btn {
+      border: 0;
+      background: none;
+      padding: 3px 2px;
+      font: inherit;
+      letter-spacing: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lang-btn[aria-pressed="true"] {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .lang-sep { color: var(--line); font-weight: 400; user-select: none; }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        padding: 9px 14px 8px;
+        row-gap: 6px;
+        column-gap: 10px;
+      }
+      .topbar-right { display: contents; }
+      .brand { font-size: 1.05rem; gap: 8px; }
+      .brand-badge { width: 30px; height: 30px; border-radius: 9px; font-size: 1rem; }
+      .lang-switch { order: 2; margin-left: auto; }
+      .nav-links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center;
+        gap: 18px;
+        font-size: 0.86rem;
+      }
+    }
 
     /* Container */
     .wrap {
@@ -678,7 +738,8 @@
     @media (min-width: 560px) {
       .history-pair { grid-template-columns: 1fr 1fr; }
     }
-    #history { scroll-margin-top: 76px; }
+    section[id] { scroll-margin-top: 72px; }
+    @media (max-width: 640px) { section[id] { scroll-margin-top: 96px; } }
     .history-shot {
       position: relative;
       margin: 0;
@@ -739,7 +800,7 @@
     @media (min-width: 780px) { .history-timeline { margin-top: 2px; } }
     .history-timeline li {
       display: grid;
-      grid-template-columns: 58px 1fr;
+      grid-template-columns: 64px 1fr;
       gap: 10px;
       align-items: baseline;
       padding-bottom: 9px;
@@ -1082,15 +1143,18 @@
       gap: 8px;
       font-size: 0.92rem;
     }
+    .loc-list li {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 2px 6px;
+      align-items: start;
+    }
     .loc-list li strong {
-      display: inline-block;
-      width: 72px;
       color: var(--muted);
       font-weight: 600;
     }
     .loc-list .hours-sub {
-      display: inline-block;
-      padding-left: 72px;
+      display: inline;
     }
     .map-btns {
       display: flex;
@@ -1723,14 +1787,21 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-badge">🐟</span>
-        <span>생선까시</span>
+        <span data-i18n="brand">생선까시</span>
       </div>
-      <nav class="nav-links">
-        <a href="#menu">메뉴</a>
-        <a href="#photos">사진</a>
-        <a href="#reviews">후기</a>
-        <a href="#location">오시는 길</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav-links">
+          <a href="#menu" data-i18n="nav.menu">메뉴</a>
+          <a href="#photos" data-i18n="nav.photos">사진</a>
+          <a href="#reviews" data-i18n="nav.reviews">후기</a>
+          <a href="#location" data-i18n="nav.location">오시는 길</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language / 언어">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true" aria-label="한국어">KR</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1738,47 +1809,47 @@
     <!-- Hero -->
     <div class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">노원구 공릉동 · 우리가족 건강한 밥상</span>
-        <h1>겉은 바삭, 속은 촉촉<br />매일 정성껏 굽는 생선까시</h1>
-        <p>
+        <span class="eyebrow" data-i18n="hero.eyebrow">노원구 공릉동 · 우리가족 건강한 밥상</span>
+        <h1 data-i18n="hero.title">겉은 바삭, 속은 촉촉<br />매일 정성껏 굽는 생선까시</h1>
+        <p data-i18n="hero.desc">
           노릇하게 구워낸 생선구이와 얼큰한 탕, 깊은 양념의 조림까지.
           혼밥부터 가족 외식, 집에서 편하게 드시는 밀키트 포장까지 준비되어 있습니다.
         </p>
-        <div class="hero-promo">
+        <div class="hero-promo" data-i18n="hero.promo">
           🎁 모든 메뉴 포장(밀키트) 가능 · <strong>전품목 2,000원 할인</strong>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:02-977-9293">📞 전화 주문 · 02-977-9293</a>
-          <a class="btn btn-ghost" href="#menu">🍽️ 메뉴 보기</a>
-          <a class="btn btn-ghost" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener">⭐ 네이버 후기 4.31</a>
-          <a class="btn btn-ghost" href="https://m.place.naver.com/restaurant/19867567/home">📍 길찾기</a>
+          <a class="btn btn-primary" href="tel:02-977-9293" data-i18n="hero.call">📞 전화 주문 · 02-977-9293</a>
+          <a class="btn btn-ghost" href="#menu" data-i18n="hero.menuBtn">🍽️ 메뉴 보기</a>
+          <a class="btn btn-ghost" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener" data-i18n="hero.reviewBtn">⭐ 네이버 후기 4.31</a>
+          <a class="btn btn-ghost" href="https://m.place.naver.com/restaurant/19867567/home" data-i18n="hero.dirBtn">📍 길찾기</a>
         </div>
       </div>
       <div class="hero-media">
-        <img src="images/hero-mackerel.jpg" alt="생선까시 노릇하게 구운 고등어구이와 정갈한 반찬" />
+        <img src="images/hero-mackerel.jpg" alt="생선까시 노릇하게 구운 고등어구이와 정갈한 반찬" data-i18n-alt="hero.imgAlt" />
       </div>
     </div>
 
     <!-- 네이버 알림받기 서비스 -->
     <div class="naver-alert" role="region" aria-labelledby="naver-alert-title">
       <div class="naver-alert-body">
-        <span class="naver-alert-badge">🔔 네이버 알림받기 서비스</span>
-        <h2 class="naver-alert-title" id="naver-alert-title">네이버 알림받고 방문하시면 서비스 혜택</h2>
+        <span class="naver-alert-badge" data-i18n="naver.badge">🔔 네이버 알림받기 서비스</span>
+        <h2 class="naver-alert-title" id="naver-alert-title" data-i18n="naver.title">네이버 알림받고 방문하시면 서비스 혜택</h2>
         <ul class="naver-alert-perks">
-          <li>2인 이상 방문 시 <strong>음료 1병</strong> 서비스</li>
-          <li>3인 이상 방문 시 <strong>알밥 1개</strong> 서비스</li>
+          <li data-i18n="naver.perk1">2인 이상 방문 시 <strong>음료 1병</strong> 서비스</li>
+          <li data-i18n="naver.perk2">3인 이상 방문 시 <strong>알밥 1개</strong> 서비스</li>
         </ul>
-        <p class="naver-alert-note">홀 식사 1인 1메뉴 주문 시 · 테이블당 1매</p>
+        <p class="naver-alert-note" data-i18n="naver.note">홀 식사 1인 1메뉴 주문 시 · 테이블당 1매</p>
       </div>
-      <a class="naver-alert-btn" href="https://m.place.naver.com/restaurant/19867567/home" target="_blank" rel="noopener">🔔 네이버 알림받기 · 쿠폰 받기</a>
+      <a class="naver-alert-btn" href="https://m.place.naver.com/restaurant/19867567/home" target="_blank" rel="noopener" data-i18n="naver.btn">🔔 네이버 알림받기 · 쿠폰 받기</a>
     </div>
 
     <!-- 홈 화면에 즐겨찾기 추가 -->
     <button type="button" class="save-app" id="save-app-btn" aria-haspopup="dialog" aria-controls="save-modal">
       <span class="save-app-ico" aria-hidden="true">📌</span>
       <span class="save-app-text">
-        <strong>홈 화면에 생선까시 추가</strong>
-        <small>홈 화면 아이콘으로 앱처럼 한 번에 열어요</small>
+        <strong id="save-app-title" data-i18n="save.title">홈 화면에 생선까시 추가</strong>
+        <small id="save-app-sub" data-i18n="save.sub">홈 화면 아이콘으로 앱처럼 한 번에 열어요</small>
       </span>
       <span class="save-app-arrow" aria-hidden="true">›</span>
     </button>
@@ -1788,22 +1859,22 @@
       <div class="info-pill">
         <div class="ico">🕙</div>
         <div>
-          <strong>영업시간</strong>
-          <span class="hours-line">일·월·화·수 오전 10:00 ~ 오후 10:00</span>
-          <span class="hours-line">목·금·토 오전 10:00 ~ 밤 12:00</span>
+          <strong data-i18n="info.hoursLabel">영업시간</strong>
+          <span class="hours-line" data-i18n="info.hours1">일·월·화·수 오전 10:00 ~ 오후 10:00</span>
+          <span class="hours-line" data-i18n="info.hours2">목·금·토 오전 10:00 ~ 밤 12:00</span>
         </div>
       </div>
       <div class="info-pill">
         <div class="ico">📍</div>
         <div>
-          <strong>매장 위치</strong>
-          <span>서울 노원구 동일로191가길 22 1층</span>
+          <strong data-i18n="info.locLabel">매장 위치</strong>
+          <span data-i18n="info.addr">서울 노원구 동일로191가길 22 1층</span>
         </div>
       </div>
       <div class="info-pill">
         <div class="ico">📞</div>
         <div>
-          <strong>전화 · 포장 문의</strong>
+          <strong data-i18n="info.phoneLabel">전화 · 포장 문의</strong>
           <span><a href="tel:02-977-9293">02-977-9293</a></span>
         </div>
       </div>
@@ -1812,22 +1883,22 @@
     <!-- Signature -->
     <section>
       <div class="sec-head">
-        <h2>✨ 생선까시의 한 상</h2>
-        <p class="sec-sub">정갈한 밑반찬과 함께 내어드리는 건강한 집밥</p>
+        <h2 data-i18n="sig.title">✨ 생선까시의 한 상</h2>
+        <p class="sec-sub" data-i18n="sig.sub">정갈한 밑반찬과 함께 내어드리는 건강한 집밥</p>
       </div>
       <div class="showcase">
         <div class="story-card">
-          <img src="images/mackerel-plate.jpg" alt="고등어구이 두 마리와 정갈한 밑반찬 상차림" loading="lazy" />
+          <img src="images/mackerel-plate.jpg" alt="고등어구이 두 마리와 정갈한 밑반찬 상차림" data-i18n-alt="sig.card1.alt" loading="lazy" />
           <div class="story-body">
-            <h3>담백한 생선구이 &amp; 얼큰한 탕</h3>
-            <p>노르웨이 고등어, 국내산 삼치, 임연수, 갈치 등 주문 즉시 먹기 좋게 구워 정갈한 반찬과 함께 차려냅니다.</p>
+            <h3 data-i18n="sig.card1.title">담백한 생선구이 &amp; 얼큰한 탕</h3>
+            <p data-i18n="sig.card1.desc">노르웨이 고등어, 국내산 삼치, 임연수, 갈치 등 주문 즉시 먹기 좋게 구워 정갈한 반찬과 함께 차려냅니다.</p>
           </div>
         </div>
         <div class="story-card">
-          <img src="images/sangcharim-soup.jpg" alt="생선구이와 시원한 탕, 밑반찬이 함께 나온 한 상" loading="lazy" style="object-position: 50% 12%" />
+          <img src="images/sangcharim-soup.jpg" alt="생선구이와 시원한 탕, 밑반찬이 함께 나온 한 상" data-i18n-alt="sig.card2.alt" loading="lazy" style="object-position: 50% 12%" />
           <div class="story-body">
-            <h3>2인분 이상 전골냄비 &amp; 전품목 포장 할인</h3>
-            <p>탕류는 2인분 이상 주문 시 전골냄비로 조리해 드리며, 전 메뉴 밀키트 포장 시 2,000원 할인 혜택을 드립니다.</p>
+            <h3 data-i18n="sig.card2.title">2인분 이상 전골냄비 &amp; 전품목 포장 할인</h3>
+            <p data-i18n="sig.card2.desc">탕류는 2인분 이상 주문 시 전골냄비로 조리해 드리며, 전 메뉴 밀키트 포장 시 2,000원 할인 혜택을 드립니다.</p>
           </div>
         </div>
       </div>
@@ -1836,31 +1907,31 @@
     <!-- Since 2014 · 매장 이야기 -->
     <section id="history">
       <div class="sec-head">
-        <h2>🏮 2014년부터 이어온 자리</h2>
-        <p class="sec-sub">생선구이 청아라에서 생선까시까지, 공릉동 한자리</p>
+        <h2 data-i18n="history.title">🏮 2014년부터 이어온 자리</h2>
+        <p class="sec-sub" data-i18n="history.sub">생선구이 청아라에서 생선까시까지, 공릉동 한자리</p>
       </div>
       <div class="history-card">
         <div class="history-pair">
           <figure class="history-shot past">
-            <img src="images/history-2015-cheongoara.jpg" alt="2015년 9월, '생선구이 청아라' 간판을 달고 있던 지금의 생선까시 자리 매장 정면" loading="lazy" />
+            <img src="images/history-2015-cheongoara.jpg" alt="2015년 9월, '생선구이 청아라' 간판을 달고 있던 지금의 생선까시 자리 매장 정면" data-i18n-alt="history.fig1.alt" loading="lazy" />
             <figcaption class="history-year past">2015.09</figcaption>
           </figure>
           <figure class="history-shot now">
-            <img src="images/photo1.jpg" alt="지금의 생선까시 매장 정면" loading="lazy" />
-            <figcaption class="history-year">지금</figcaption>
+            <img src="images/photo1.jpg" alt="지금의 생선까시 매장 정면" data-i18n-alt="history.fig2.alt" loading="lazy" />
+            <figcaption class="history-year" data-i18n="history.now">지금</figcaption>
           </figure>
         </div>
         <div class="history-body">
-          <p class="history-lead">
+          <p class="history-lead" data-i18n="history.lead">
             2014년 8월, 지금의 이 자리에서 <strong>'생선구이 청아라'</strong>라는 이름으로 문을 열었습니다.
             이름은 '생선까시'로 바뀌었지만, 이 자리에서 매일 생선을 굽는 일은 12년 넘게 그대로 이어지고 있습니다.
           </p>
           <ul class="history-timeline">
-            <li><span class="when">2014.08</span><span>공릉동 지금의 자리에서 '생선구이 청아라'로 문을 열었습니다</span></li>
-            <li><span class="when">2015.09</span><span>그 시절 매장 정면 모습 (2015년 9월 · 카카오맵 로드뷰)</span></li>
-            <li><span class="when">오늘</span><span>'생선까시' — 같은 자리에서 오늘도 변함없이 정성껏 음식을 만들어 냅니다</span></li>
+            <li><span class="when">2014.08</span><span data-i18n="history.t1">공릉동 지금의 자리에서 '생선구이 청아라'로 문을 열었습니다</span></li>
+            <li><span class="when">2015.09</span><span data-i18n="history.t2">그 시절 매장 정면 모습 (2015년 9월 · 카카오맵 로드뷰)</span></li>
+            <li><span class="when" data-i18n="history.t3.when">오늘</span><span data-i18n="history.t3">'생선까시' — 같은 자리에서 오늘도 변함없이 정성껏 음식을 만들어 냅니다</span></li>
           </ul>
-          <p class="history-note">
+          <p class="history-note" data-i18n="history.note">
             '2015.09' 사진은 2015년 9월 카카오맵 로드뷰에 남아 있던 '생선구이 청아라' 시절 매장 정면이고, '지금' 사진은 오늘의 생선까시 매장입니다.
           </p>
         </div>
@@ -1870,56 +1941,56 @@
     <!-- Gallery -->
     <section id="photos">
       <div class="sec-head">
-        <h2>📷 생선까시 풍경</h2>
-        <p class="sec-sub">불판에서 갓 구워낸 생선과 매일 차리는 밥상</p>
+        <h2 data-i18n="gallery.title">📷 생선까시 풍경</h2>
+        <p class="sec-sub" data-i18n="gallery.sub">불판에서 갓 구워낸 생선과 매일 차리는 밥상</p>
       </div>
       <div class="gallery">
         <figure>
-          <img src="images/grill-closeup.jpg" alt="불판에서 노릇하게 구워지는 고등어" loading="lazy" />
-          <figcaption>겉은 바삭 속은 촉촉 맛있는 고등어 구이</figcaption>
+          <img src="images/grill-closeup.jpg" alt="불판에서 노릇하게 구워지는 고등어" data-i18n-alt="gallery.1.alt" loading="lazy" />
+          <figcaption data-i18n="gallery.1.cap">겉은 바삭 속은 촉촉 맛있는 고등어 구이</figcaption>
         </figure>
         <figure>
-          <img src="images/photo2.jpg" alt="고등어구이 정식 한 상 차림" loading="lazy" />
-          <figcaption>국내산 삼치구이와 알탕 · 정갈한 밑반찬</figcaption>
+          <img src="images/photo2.jpg" alt="고등어구이 정식 한 상 차림" data-i18n-alt="gallery.2.alt" loading="lazy" />
+          <figcaption data-i18n="gallery.2.cap">국내산 삼치구이와 알탕 · 정갈한 밑반찬</figcaption>
         </figure>
         <figure>
-          <img src="images/photo1.jpg" alt="생선까시 매장 외관" loading="lazy" />
-          <figcaption>공릉역 도보 3분, 생선까시 매장 앞</figcaption>
+          <img src="images/photo1.jpg" alt="생선까시 매장 외관" data-i18n-alt="gallery.3.alt" loading="lazy" />
+          <figcaption data-i18n="gallery.3.cap">공릉역 도보 3분, 생선까시 매장 앞</figcaption>
         </figure>
         <figure>
-          <img src="images/sangcharim-full.jpg" alt="고등어구이와 알탕, 대구지리 한 상 차림" loading="lazy" />
-          <figcaption>고등어구이 · 알탕 · 대구지리 한 상 차림</figcaption>
+          <img src="images/sangcharim-full.jpg" alt="고등어구이와 알탕, 대구지리 한 상 차림" data-i18n-alt="gallery.4.alt" loading="lazy" />
+          <figcaption data-i18n="gallery.4.cap">고등어구이 · 알탕 · 대구지리 한 상 차림</figcaption>
         </figure>
       </div>
       <div class="gallery-more">
-        <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/photo" target="_blank" rel="noopener">📸 네이버 플레이스 사진 더보기</a>
+        <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/photo" target="_blank" rel="noopener" data-i18n="gallery.more">📸 네이버 플레이스 사진 더보기</a>
       </div>
     </section>
 
     <!-- 네이버 방문자 후기 -->
     <section id="reviews">
       <div class="sec-head">
-        <h2>⭐ 손님이 남겨 주신 후기</h2>
-        <p class="sec-sub">네이버 플레이스에 올려 주신 방문자 후기 그대로</p>
+        <h2 data-i18n="reviews.title">⭐ 손님이 남겨 주신 후기</h2>
+        <p class="sec-sub" data-i18n="reviews.sub">네이버 플레이스에 올려 주신 방문자 후기 그대로</p>
       </div>
 
       <div class="review-head-card">
         <div class="review-score">
           <div class="review-score-num">4.31<small>/ 5</small></div>
           <div>
-            <div class="review-score-cap">⭐ 네이버 방문자 평점</div>
-            <div class="review-score-meta">
+            <div class="review-score-cap" data-i18n="reviews.cap">⭐ 네이버 방문자 평점</div>
+            <div class="review-score-meta" data-i18n="reviews.meta">
               <strong>435개 평점</strong> (383명 참여)<br />
               <strong>방문자 리뷰 1,251건</strong>
             </div>
           </div>
         </div>
         <ul class="review-tags">
-          <li>음식이 맛있어요 <b>729</b></li>
-          <li>재료가 신선해요 <b>309</b></li>
-          <li>친절해요 <b>293</b></li>
-          <li>양이 많아요 <b>214</b></li>
-          <li>가성비가 좋아요 <b>179</b></li>
+          <li data-i18n="reviews.tag1">음식이 맛있어요 <b>729</b></li>
+          <li data-i18n="reviews.tag2">재료가 신선해요 <b>309</b></li>
+          <li data-i18n="reviews.tag3">친절해요 <b>293</b></li>
+          <li data-i18n="reviews.tag4">양이 많아요 <b>214</b></li>
+          <li data-i18n="reviews.tag5">가성비가 좋아요 <b>179</b></li>
         </ul>
       </div>
 
@@ -1929,63 +2000,63 @@
             <span class="review-name">듬뿌기아빠</span>
             <span class="review-stars">★ 5.0</span>
           </div>
-          <p class="review-text">"이집. 종종오는데 생선구이 정말 맛있습니다 고등어가 살살 녹는게 정말 일품이에요 공릉동 맛집중 한곳입니다 오늘도 잘먹고 갑니다"</p>
-          <div class="review-meta">2026.11.30 방문 · 3번째 방문</div>
+          <p class="review-text" data-i18n="reviews.r1.text">"이집. 종종오는데 생선구이 정말 맛있습니다 고등어가 살살 녹는게 정말 일품이에요 공릉동 맛집중 한곳입니다 오늘도 잘먹고 갑니다"</p>
+          <div class="review-meta" data-i18n="reviews.r1.meta">2026.11.30 방문 · 3번째 방문</div>
         </article>
         <article class="review-card">
           <div class="review-card-top">
             <span class="review-name">dbd****</span>
             <span class="review-stars">★ 5.0</span>
           </div>
-          <p class="review-text">"양에 한번 놀라고 맛에 또 놀랍니다!! 아버지와 정말 맛있는 식사했어요 생선 좋아하시는분들 추천드려요!"</p>
-          <div class="review-meta">2026.11.30 방문 · 가족모임</div>
+          <p class="review-text" data-i18n="reviews.r2.text">"양에 한번 놀라고 맛에 또 놀랍니다!! 아버지와 정말 맛있는 식사했어요 생선 좋아하시는분들 추천드려요!"</p>
+          <div class="review-meta" data-i18n="reviews.r2.meta">2026.11.30 방문 · 가족모임</div>
         </article>
         <article class="review-card">
           <div class="review-card-top">
             <span class="review-name">dreamcorn</span>
             <span class="review-stars">★ 5.0</span>
           </div>
-          <p class="review-text">"밑반찬도 너무 괜찮고 사이드로 순두부찌개 시켰는데 칼칼하니 맛있어요. 생선구이는 당연히 맛있구요!"</p>
-          <div class="review-meta">2026.11.16 방문 · 연인·배우자</div>
+          <p class="review-text" data-i18n="reviews.r3.text">"밑반찬도 너무 괜찮고 사이드로 순두부찌개 시켰는데 칼칼하니 맛있어요. 생선구이는 당연히 맛있구요!"</p>
+          <div class="review-meta" data-i18n="reviews.r3.meta">2026.11.16 방문 · 연인·배우자</div>
         </article>
       </div>
 
-      <p class="review-source">네이버 플레이스에 손님이 직접 남겨 주신 방문자 후기를 그대로 옮겨 왔습니다. 평점과 후기 수는 2026년 12월 기준이며, 최신 후기는 네이버에서 바로 보실 수 있어요.</p>
+      <p class="review-source" data-i18n="reviews.source">네이버 플레이스에 손님이 직접 남겨 주신 방문자 후기를 그대로 옮겨 왔습니다. 평점과 후기 수는 2026년 12월 기준이며, 최신 후기는 네이버에서 바로 보실 수 있어요.</p>
 
-      <a class="review-cta" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener">⭐ 네이버 방문자 후기 보러가기</a>
+      <a class="review-cta" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener" data-i18n="reviews.cta">⭐ 네이버 방문자 후기 보러가기</a>
     </section>
 
     <!-- Menu -->
     <section id="menu">
       <div class="sec-head">
-        <h2>🍽️ 전체 메뉴</h2>
-        <p class="sec-sub">모든 메뉴 포장 가능 (밀키트 2,000원 할인)</p>
+        <h2 data-i18n="menu.title">🍽️ 전체 메뉴</h2>
+        <p class="sec-sub" data-i18n="menu.sub">모든 메뉴 포장 가능 (밀키트 2,000원 할인)</p>
       </div>
 
       <div class="menu-controls">
         <div class="tabs" id="menu-tabs">
-          <button class="tab-btn active" data-cat="grill">담백한 구이류</button>
-          <button class="tab-btn" data-cat="soup">시원한 탕류</button>
-          <button class="tab-btn" data-cat="braised">맛있는 조림류</button>
-          <button class="tab-btn" data-cat="special">별미</button>
-          <button class="tab-btn" data-cat="drink">주류 · 음료</button>
+          <button class="tab-btn active" data-cat="grill" data-i18n="tab.grill">담백한 구이류</button>
+          <button class="tab-btn" data-cat="soup" data-i18n="tab.soup">시원한 탕류</button>
+          <button class="tab-btn" data-cat="braised" data-i18n="tab.braised">맛있는 조림류</button>
+          <button class="tab-btn" data-cat="special" data-i18n="tab.special">별미</button>
+          <button class="tab-btn" data-cat="drink" data-i18n="tab.drink">주류 · 음료</button>
         </div>
 
         <label class="takeout-toggle">
           <input type="checkbox" id="takeout-check" />
-          <span>포장 할인가 보기 (-2,000원)</span>
+          <span data-i18n="menu.takeout">포장 할인가 보기 (-2,000원)</span>
         </label>
       </div>
 
       <div class="menu-order">
-        <a class="btn-outline" href="https://m.booking.naver.com/order/bizes/68028/items/4265634?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener">🛒 네이버에서 메뉴 · 바로 주문하기</a>
+        <a class="btn-outline" id="menu-order-link" href="https://m.booking.naver.com/order/bizes/68028/items/4265634?theme=place&amp;lang=ko&amp;area=ple" target="_blank" rel="noopener" data-i18n="menu.orderBtn">🛒 네이버에서 메뉴 · 바로 주문하기</a>
       </div>
-      <p class="menu-order-sub">네이버 주문에서 포장 · 매장 주문을 바로 할 수 있어요</p>
+      <p class="menu-order-sub" data-i18n="menu.orderSub">네이버 주문에서 포장 · 매장 주문을 바로 할 수 있어요</p>
 
       <div class="menu-note" id="menu-note">
         노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.
       </div>
-      <p class="menu-photo-hint">📷 사진이 있는 메뉴는 눌러서 크게 볼 수 있어요</p>
+      <p class="menu-photo-hint" data-i18n="menu.photoHint">📷 사진이 있는 메뉴는 눌러서 크게 볼 수 있어요</p>
 
       <div class="menu-grid" id="menu-grid"></div>
     </section>
@@ -1993,34 +2064,34 @@
     <!-- Location -->
     <section id="location">
       <div class="card-box">
-        <h3>📍 오시는 길 · 영업 안내</h3>
+        <h3 data-i18n="loc.title">📍 오시는 길 · 영업 안내</h3>
         <ul class="loc-list">
-          <li><strong>주소</strong> 서울 노원구 동일로191가길 22, 1층 (공릉동 379-25)</li>
-          <li><strong>교통</strong> 지하철 7호선 공릉역 도보 약 3분</li>
-          <li><strong>영업시간</strong> 연중무휴 · 일·월·화·수 오전 10:00 ~ 오후 10:00<br /><span class="hours-sub">목·금·토 오전 10:00 ~ 밤 12:00</span></li>
-          <li><strong>전화</strong> <a href="tel:02-977-9293">02-977-9293</a></li>
+          <li><strong data-i18n="loc.addrLabel">주소</strong><span data-i18n="loc.addr">서울 노원구 동일로191가길 22, 1층 (공릉동 379-25)</span></li>
+          <li><strong data-i18n="loc.transitLabel">교통</strong><span data-i18n="loc.transit">지하철 7호선 공릉역 도보 약 3분</span></li>
+          <li><strong data-i18n="loc.hoursLabel">영업시간</strong><span><span data-i18n="loc.hours1">연중무휴 · 일·월·화·수 오전 10:00 ~ 오후 10:00</span><br /><span class="hours-sub" data-i18n="loc.hours2">목·금·토 오전 10:00 ~ 밤 12:00</span></span></li>
+          <li><strong data-i18n="loc.phoneLabel">전화</strong><span><a href="tel:02-977-9293">02-977-9293</a></span></li>
         </ul>
         <div class="map-btns">
-          <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/home">🗺️ 네이버 지도로 열기</a>
-          <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener">⭐ 네이버 방문자 후기</a>
-          <a class="btn-outline" href="https://maps.google.com/?cid=11959274710586912499">📍 구글 지도로 보기</a>
-          <a class="btn-outline" href="tel:02-977-9293">📞 전화 걸기</a>
+          <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/home" data-i18n="loc.mapNaver">🗺️ 네이버 지도로 열기</a>
+          <a class="btn-outline" href="https://m.place.naver.com/restaurant/19867567/review/visitor" target="_blank" rel="noopener" data-i18n="loc.reviews">⭐ 네이버 방문자 후기</a>
+          <a class="btn-outline" href="https://maps.google.com/?cid=11959274710586912499" data-i18n="loc.mapGoogle">📍 구글 지도로 보기</a>
+          <a class="btn-outline" href="tel:02-977-9293" data-i18n="loc.call">📞 전화 걸기</a>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>생선까시 · 대표 차영민 · 사업자등록번호 589-07-00711</div>
+      <div data-i18n="footer.biz">생선까시 · 대표 차영민 · 사업자등록번호 589-07-00711</div>
       <div>
-        서울특별시 노원구 동일로191가길 22 1층 ·
-        <a href="https://www.instagram.com/kkasi365/" target="_blank" rel="noopener">인스타그램 @kkasi365</a>
+        <span data-i18n="footer.addr">서울특별시 노원구 동일로191가길 22 1층</span> ·
+        <a href="https://www.instagram.com/kkasi365/" target="_blank" rel="noopener" data-i18n="footer.insta">인스타그램 @kkasi365</a>
       </div>
     </footer>
   </main>
 
   <!-- 메뉴 사진 크게 보기 -->
-  <div class="lightbox" id="menu-lightbox" role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기" aria-hidden="true">
-    <button type="button" class="lightbox-close" aria-label="닫기">✕</button>
+  <div class="lightbox" id="menu-lightbox" role="dialog" aria-modal="true" aria-label="메뉴 사진 크게 보기" data-i18n-aria="lightbox.aria" aria-hidden="true">
+    <button type="button" class="lightbox-close" aria-label="닫기" data-i18n-aria="lightbox.close">✕</button>
     <figure class="lightbox-figure">
       <img id="lightbox-img" alt="" />
       <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
@@ -2029,7 +2100,7 @@
 
   <!-- QR 접속 시 홈 화면에 추가 다시 열기 버튼 -->
   <button type="button" class="qr-fab" id="qr-save-fab" aria-haspopup="dialog" aria-controls="save-modal">
-    <span aria-hidden="true">📌</span> 홈 화면에 추가
+    <span aria-hidden="true">📌</span> <span data-i18n="fab">홈 화면에 추가</span>
   </button>
 
   <!-- 홈 화면에 생선까시 추가 안내 모달 -->
@@ -2038,64 +2109,297 @@
   </div>
 
   <script>
+    /* ---------- KR | EN language switch (i18n) ---------- */
+    const I18N_EN = {
+      "brand": "Saengseonkkasi",
+      "nav.menu": "Menu",
+      "nav.photos": "Photos",
+      "nav.reviews": "Reviews",
+      "nav.location": "Location",
+
+      "hero.eyebrow": "Gongneung-dong, Nowon-gu · A Healthy Table for Our Family",
+      "hero.title": "Crispy Outside, Moist Inside<br />Saengseonkkasi, Grilled with Care Every Day",
+      "hero.desc": "Golden grilled fish, spicy fish stews, and rich braised dishes. From a meal for one to a family dinner out — or an easy take-home meal kit — we have it ready for you.",
+      "hero.promo": "🎁 Every item available for takeout (meal kit) · <strong>₩2,000 off every item</strong>",
+      "hero.call": "📞 Order by Phone · 02-977-9293",
+      "hero.menuBtn": "🍽️ View Menu",
+      "hero.reviewBtn": "⭐ Naver Reviews 4.31",
+      "hero.dirBtn": "📍 Directions",
+      "hero.imgAlt": "Golden grilled mackerel with side dishes at Saengseonkkasi",
+
+      "naver.badge": "🔔 Naver Alerts Perk",
+      "naver.title": "Get Naver Alerts and Enjoy a Perk on Your Visit",
+      "naver.perk1": "Visit with 2 or more: <strong>1 free drink</strong>",
+      "naver.perk2": "Visit with 3 or more: <strong>1 free fish-roe rice (albap)</strong>",
+      "naver.note": "Dine-in, one menu item per person · 1 coupon per table",
+      "naver.btn": "🔔 Get Naver Alerts · Get Coupon",
+
+      "save.title": "Add Saengseonkkasi to Your Home Screen",
+      "save.sub": "Open it with one tap from your home screen, just like an app",
+
+      "info.hoursLabel": "Hours",
+      "info.hours1": "Sun–Wed 10:00 AM – 10:00 PM",
+      "info.hours2": "Thu–Sat 10:00 AM – 12:00 AM (midnight)",
+      "info.locLabel": "Location",
+      "info.addr": "1F, 22 Dongil-ro 191ga-gil, Nowon-gu, Seoul",
+      "info.phoneLabel": "Phone · Takeout",
+
+      "sig.title": "✨ A Table at Saengseonkkasi",
+      "sig.sub": "Healthy home-style meals served with a tidy spread of side dishes",
+      "sig.card1.alt": "Two grilled mackerel with a neat spread of side dishes",
+      "sig.card1.title": "Lightly Grilled Fish &amp; Spicy Fish Stews",
+      "sig.card1.desc": "Norwegian mackerel, Korean Spanish mackerel, atka mackerel, and hairtail are grilled to order and served with a spread of side dishes.",
+      "sig.card2.alt": "A table with grilled fish, a clear fish stew, and side dishes",
+      "sig.card2.title": "Hot Pot for 2+ Servings &amp; Takeout Discount on Every Item",
+      "sig.card2.desc": "Stews are cooked in a hot pot when you order 2 or more servings, and every takeout meal kit comes with a ₩2,000 discount.",
+
+      "history.title": "🏮 In the Same Spot Since 2014",
+      "history.sub": "From Cheongara Grilled Fish to Saengseonkkasi — one spot in Gongneung-dong",
+      "history.fig1.alt": "September 2015 — the storefront of today's Saengseonkkasi location, when it was named Cheongara Grilled Fish",
+      "history.fig2.alt": "The Saengseonkkasi storefront today",
+      "history.now": "Now",
+      "history.lead": "In August 2014, we opened at this very spot under the name <strong>Cheongara Grilled Fish</strong>. The name is now Saengseonkkasi, but grilling fish here every day has continued unchanged for more than 12 years.",
+      "history.t1": "Opened as Cheongara Grilled Fish at this spot in Gongneung-dong",
+      "history.t2": "The storefront back then (September 2015 · Kakao Map street view)",
+      "history.t3.when": "Today",
+      "history.t3": "Saengseonkkasi — still at the same spot, still cooking with care every day",
+      "history.note": "The “2015.09” photo shows our storefront during the Cheongara Grilled Fish days, as seen in Kakao Map street view in September 2015. The “Now” photo shows today's Saengseonkkasi.",
+
+      "gallery.title": "📷 Scenes from Saengseonkkasi",
+      "gallery.sub": "Fish hot off the grill and the table we set every day",
+      "gallery.1.alt": "Mackerel turning golden on the grill",
+      "gallery.1.cap": "Delicious grilled mackerel — crispy outside, moist inside",
+      "gallery.2.alt": "A full grilled mackerel meal set",
+      "gallery.2.cap": "Korean Spanish mackerel, fish-roe stew, and side dishes",
+      "gallery.3.alt": "Saengseonkkasi storefront",
+      "gallery.3.cap": "3 minutes on foot from Gongneung Station — right in front of Saengseonkkasi",
+      "gallery.4.alt": "A table with grilled mackerel, fish-roe stew, and cod clear soup",
+      "gallery.4.cap": "Grilled mackerel · fish-roe stew · cod clear soup",
+      "gallery.more": "📸 See More Photos on Naver Place",
+
+      "reviews.title": "⭐ Reviews from Our Guests",
+      "reviews.sub": "Visitor reviews posted on Naver Place",
+      "reviews.cap": "⭐ Naver Visitor Rating",
+      "reviews.meta": "<strong>435 ratings</strong> (383 participants)<br /><strong>1,251 visitor reviews</strong>",
+      "reviews.tag1": "Tasty food <b>729</b>",
+      "reviews.tag2": "Fresh ingredients <b>309</b>",
+      "reviews.tag3": "Friendly service <b>293</b>",
+      "reviews.tag4": "Generous portions <b>214</b>",
+      "reviews.tag5": "Great value <b>179</b>",
+      "reviews.r1.text": "\"I come here often, and the grilled fish is really delicious. The mackerel melts in your mouth — a real treat. It's one of the best spots in Gongneung-dong. Another great meal today.\"",
+      "reviews.r1.meta": "Visited Nov 30, 2026 · 3rd visit",
+      "reviews.r2.text": "\"I was amazed by the portions, and then amazed again by the taste!! I had a really delicious meal with my father. Highly recommended for fish lovers!\"",
+      "reviews.r2.meta": "Visited Nov 30, 2026 · Family gathering",
+      "reviews.r3.text": "\"The side dishes were great too, and the soft tofu stew we ordered on the side was nice and spicy. And of course the grilled fish was delicious!\"",
+      "reviews.r3.meta": "Visited Nov 16, 2026 · Couple",
+      "reviews.source": "These are visitor reviews written by guests on Naver Place, translated from the original Korean. Ratings and review counts are as of December 2026; the latest reviews are available on Naver.",
+      "reviews.cta": "⭐ Read Naver Visitor Reviews",
+
+      "menu.title": "🍽️ Full Menu",
+      "menu.sub": "Every item available for takeout (₩2,000 meal-kit discount)",
+      "tab.grill": "Grilled Fish",
+      "tab.soup": "Fish Stews",
+      "tab.braised": "Braised Dishes",
+      "tab.special": "Specials",
+      "tab.drink": "Drinks &amp; Alcohol",
+      "menu.takeout": "Show takeout price (-₩2,000)",
+      "menu.orderBtn": "🛒 Order Now on Naver",
+      "menu.orderSub": "Place takeout or dine-in orders directly with Naver Order",
+      "menu.photoHint": "📷 Tap any dish with a photo to view it larger",
+
+      "loc.title": "📍 Location &amp; Hours",
+      "loc.addrLabel": "Address",
+      "loc.addr": "1F, 22 Dongil-ro 191ga-gil, Nowon-gu, Seoul (Gongneung-dong 379-25)",
+      "loc.transitLabel": "Transit",
+      "loc.transit": "About 3 minutes on foot from Gongneung Station (Line 7)",
+      "loc.hoursLabel": "Hours",
+      "loc.hours1": "Open 7 days a week · Sun–Wed 10:00 AM – 10:00 PM",
+      "loc.hours2": "Thu–Sat 10:00 AM – 12:00 AM (midnight)",
+      "loc.phoneLabel": "Phone",
+      "loc.mapNaver": "🗺️ Open in Naver Map",
+      "loc.reviews": "⭐ Naver Visitor Reviews",
+      "loc.mapGoogle": "📍 View on Google Maps",
+      "loc.call": "📞 Call Us",
+
+      "footer.biz": "Saengseonkkasi · Owner Yeongmin Cha · Business Registration No. 589-07-00711",
+      "footer.addr": "1F, 22 Dongil-ro 191ga-gil, Nowon-gu, Seoul",
+      "footer.insta": "Instagram @kkasi365",
+
+      "fab": "Add to Home Screen",
+      "lightbox.aria": "View menu photo larger",
+      "lightbox.close": "Close"
+    };
+
+    const HEAD_KO = {
+      title: document.title,
+      description: document.querySelector('meta[name="description"]').getAttribute("content"),
+      ogTitle: document.querySelector('meta[property="og:title"]').getAttribute("content"),
+      ogDescription: document.querySelector('meta[property="og:description"]').getAttribute("content"),
+      ogLocale: document.querySelector('meta[property="og:locale"]').getAttribute("content")
+    };
+    const HEAD_EN = {
+      title: "Saengseonkkasi · Grilled Fish Restaurant in Gongneung-dong, Nowon-gu · A Healthy Table for Our Family",
+      description: "Saengseonkkasi, a grilled fish restaurant in Gongneung-dong, Nowon-gu, Seoul. We serve grilled mackerel, Spanish mackerel, and hairtail, along with pollock stew, fish-roe stew, and kimchi-braised mackerel, with a spread of side dishes. All items are available as takeout meal kits (₩2,000 off every item). 3 minutes on foot from Gongneung Station. 02-977-9293.",
+      ogTitle: "Saengseonkkasi · Grilled Fish Restaurant in Gongneung-dong, Nowon-gu",
+      ogDescription: "Golden grilled fish, spicy fish stews, and rich braised dishes. A healthy family table prepared with care every day. ₩2,000 off every takeout meal kit.",
+      ogLocale: "en_US"
+    };
+
+    const LANG_KEY = "kkasi_lang";
+    const LANG_HOOKS = [];
+
+    function detectLang() {
+      try {
+        const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+        if (q === "en" || q === "ko") return q;
+      } catch (err) {}
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "en" || saved === "ko") return saved;
+      } catch (err) {}
+      const nav = String(navigator.language || navigator.userLanguage || "").toLowerCase();
+      return nav.indexOf("en") === 0 ? "en" : "ko";
+    }
+
+    let currentLang = detectLang();
+
+    function T(ko, en) {
+      return currentLang === "en" ? en : ko;
+    }
+
+    const I18N_NODES = Array.from(document.querySelectorAll("[data-i18n]"));
+    const I18N_ALT_NODES = Array.from(document.querySelectorAll("[data-i18n-alt]"));
+    const I18N_ARIA_NODES = Array.from(document.querySelectorAll("[data-i18n-aria]"));
+    const KO_HTML = new Map();
+    const KO_ALT = new Map();
+    const KO_ARIA = new Map();
+    I18N_NODES.forEach(el => KO_HTML.set(el, el.innerHTML));
+    I18N_ALT_NODES.forEach(el => KO_ALT.set(el, el.getAttribute("alt") || ""));
+    I18N_ARIA_NODES.forEach(el => KO_ARIA.set(el, el.getAttribute("aria-label") || ""));
+
+    function applyHead(lang) {
+      const h = lang === "en" ? HEAD_EN : HEAD_KO;
+      document.title = h.title;
+      const setMeta = (sel, val) => {
+        const m = document.querySelector(sel);
+        if (m) m.setAttribute("content", val);
+      };
+      setMeta('meta[name="description"]', h.description);
+      setMeta('meta[property="og:title"]', h.ogTitle);
+      setMeta('meta[property="og:description"]', h.ogDescription);
+      setMeta('meta[property="og:locale"]', h.ogLocale);
+      document.documentElement.lang = lang === "en" ? "en" : "ko";
+    }
+
+    function applyLanguage() {
+      const lang = currentLang;
+      const isEn = lang === "en";
+      I18N_NODES.forEach(el => {
+        const key = el.dataset.i18n;
+        el.innerHTML = (isEn && typeof I18N_EN[key] === "string") ? I18N_EN[key] : KO_HTML.get(el);
+      });
+      I18N_ALT_NODES.forEach(el => {
+        const key = el.dataset.i18nAlt;
+        el.setAttribute("alt", (isEn && I18N_EN[key]) ? I18N_EN[key] : (KO_ALT.get(el) || ""));
+      });
+      I18N_ARIA_NODES.forEach(el => {
+        const key = el.dataset.i18nAria;
+        el.setAttribute("aria-label", (isEn && I18N_EN[key]) ? I18N_EN[key] : (KO_ARIA.get(el) || ""));
+      });
+      applyHead(lang);
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+      });
+      const orderLink = document.getElementById("menu-order-link");
+      if (orderLink) {
+        const orderHref = orderLink.getAttribute("href") || "";
+        orderLink.setAttribute("href", orderHref.replace(/([?&]lang=)(ko|en)/, "$1" + (isEn ? "en" : "ko")));
+      }
+      LANG_HOOKS.forEach(fn => { try { fn(lang); } catch (err) {} });
+    }
+
+    function setLang(lang, save) {
+      const next = lang === "en" ? "en" : "ko";
+      if (save) {
+        try { localStorage.setItem(LANG_KEY, next); } catch (err) {}
+        try {
+          const url = new URL(location.href);
+          if (url.searchParams.has("lang")) {
+            url.searchParams.delete("lang");
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (err) {}
+      }
+      currentLang = next;
+      applyLanguage();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang, true));
+    });
+
+    applyLanguage();
+  </script>
+
+  <script>
     const MENU_DATA = {
       grill: {
-        note: "노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.",
+        note: { ko: "노릇하고 담백하게 구워낸 생선까시 대표 구이 메뉴입니다.", en: "Our signature grilled fish, grilled golden and lightly seasoned." },
         takeoutEligible: true,
         items: [
-          { name: "고등어구이", price: 14000, tag: "인기", photo: "mackerel-gui.jpg", alt: "생선까시 고등어구이 – 노릇하게 구운 고등어와 정갈한 밑반찬" },
-          { name: "삼치구이", price: 14000, photo: "samchi-gui.jpg", alt: "생선까시 삼치구이 – 담백하게 구운 삼치와 밑반찬" },
-          { name: "특삼치구이", price: 16000, tag: "추천", photo: "special-samchi-gui.jpg", alt: "생선까시 특삼치구이 – 두툼하게 구운 특삼치와 밑반찬" },
-          { name: "임연수구이", price: 15000, photo: "imyeonsu-gui.jpg", alt: "생선까시 임연수구이 – 기름기 오른 임연수구이 한 접시" },
-          { name: "갈치구이", price: 14000, photo: "galchi-gui.jpg", alt: "생선까시 갈치구이 – 노릇하게 구운 갈치와 밑반찬" },
-          { name: "대물삼치", price: 23000, sub: "큼직한 사이즈", photo: "daemul-samchi.jpg", alt: "생선까시 대물삼치 – 1kg이 넘는 큼직한 삼치구이" },
-          { name: "대물반마리삼치", price: 14000, photo: "daemul-banmari.jpg", alt: "생선까시 대물반마리삼치 – 반마리만 노릇하게 구워 밑반찬과 함께 낸 삼치구이" }
+          { name: { ko: "고등어구이", en: "Grilled Mackerel" }, price: 14000, tag: { ko: "인기", en: "Popular" }, photo: "mackerel-gui.jpg", alt: { ko: "생선까시 고등어구이 – 노릇하게 구운 고등어와 정갈한 밑반찬", en: "Saengseonkkasi grilled mackerel – golden grilled mackerel with side dishes" } },
+          { name: { ko: "삼치구이", en: "Grilled Spanish Mackerel" }, price: 14000, photo: "samchi-gui.jpg", alt: { ko: "생선까시 삼치구이 – 담백하게 구운 삼치와 밑반찬", en: "Saengseonkkasi grilled Spanish mackerel – lightly grilled Spanish mackerel with side dishes" } },
+          { name: { ko: "특삼치구이", en: "Special Grilled Spanish Mackerel" }, price: 16000, tag: { ko: "추천", en: "Recommended" }, photo: "special-samchi-gui.jpg", alt: { ko: "생선까시 특삼치구이 – 두툼하게 구운 특삼치와 밑반찬", en: "Saengseonkkasi special grilled Spanish mackerel – thick-cut grilled Spanish mackerel with side dishes" } },
+          { name: { ko: "임연수구이", en: "Grilled Atka Mackerel" }, price: 15000, photo: "imyeonsu-gui.jpg", alt: { ko: "생선까시 임연수구이 – 기름기 오른 임연수구이 한 접시", en: "Saengseonkkasi grilled atka mackerel – a plate of rich, oily atka mackerel" } },
+          { name: { ko: "갈치구이", en: "Grilled Hairtail" }, price: 14000, photo: "galchi-gui.jpg", alt: { ko: "생선까시 갈치구이 – 노릇하게 구운 갈치와 밑반찬", en: "Saengseonkkasi grilled hairtail – golden grilled hairtail with side dishes" } },
+          { name: { ko: "대물삼치", en: "Jumbo Grilled Spanish Mackerel" }, price: 23000, sub: { ko: "큼직한 사이즈", en: "Extra-large size" }, photo: "daemul-samchi.jpg", alt: { ko: "생선까시 대물삼치 – 1kg이 넘는 큼직한 삼치구이", en: "Saengseonkkasi jumbo Spanish mackerel – a huge grilled Spanish mackerel weighing over 1 kg" } },
+          { name: { ko: "대물반마리삼치", en: "Jumbo Spanish Mackerel (Half)" }, price: 14000, photo: "daemul-banmari.jpg", alt: { ko: "생선까시 대물반마리삼치 – 반마리만 노릇하게 구워 밑반찬과 함께 낸 삼치구이", en: "Saengseonkkasi half jumbo Spanish mackerel – half of a jumbo fish grilled golden and served with side dishes" } }
         ]
       },
       soup: {
-        note: "2인분 이상 주문 시 전골냄비 조리 가능 (공기밥 별도)",
+        note: { ko: "2인분 이상 주문 시 전골냄비 조리 가능 (공기밥 별도)", en: "Cooked in a hot pot for orders of 2 or more servings (steamed rice sold separately)" },
         takeoutEligible: true,
         items: [
-          { name: "동태탕", price: 13000, photo: "dongtae-tang.jpg", alt: "생선까시 동태탕 – 얼큰하게 끓여 낸 동태탕" },
-          { name: "알탕", price: 14000, tag: "인기", photo: "al-tang.jpg", alt: "생선까시 알탕 – 통통한 알과 채소를 넣은 알탕" },
-          { name: "대구매운탕", price: 15000, photo: "daegu-maeuntang.jpg", alt: "생선까시 대구매운탕 – 얼큰한 국물에 대구를 넣고 끓인 매운탕" },
-          { name: "대구맑은탕", price: 15000, photo: "daegu-malgeuntang.jpg", alt: "생선까시 대구맑은탕 – 맑고 시원한 국물의 대구탕" },
-          { name: "대구머리탕", price: 15000 },
-          { name: "아구매운탕", price: 16000, photo: "agu-maeuntang.jpg", alt: "생선까시 아구매운탕 – 얼큰한 국물의 아구 매운탕" },
-          { name: "아구맑은탕", price: 16000, photo: "agu-malgeuntang.jpg", alt: "생선까시 아구맑은탕 – 맑고 시원한 아구탕" },
+          { name: { ko: "동태탕", en: "Pollock Stew" }, price: 13000, photo: "dongtae-tang.jpg", alt: { ko: "생선까시 동태탕 – 얼큰하게 끓여 낸 동태탕", en: "Saengseonkkasi pollock stew – pollock simmered in a spicy broth" } },
+          { name: { ko: "알탕", en: "Fish Roe Stew" }, price: 14000, tag: { ko: "인기", en: "Popular" }, photo: "al-tang.jpg", alt: { ko: "생선까시 알탕 – 통통한 알과 채소를 넣은 알탕", en: "Saengseonkkasi fish roe stew – stew with plump fish roe and vegetables" } },
+          { name: { ko: "대구매운탕", en: "Spicy Cod Stew" }, price: 15000, photo: "daegu-maeuntang.jpg", alt: { ko: "생선까시 대구매운탕 – 얼큰한 국물에 대구를 넣고 끓인 매운탕", en: "Saengseonkkasi spicy cod stew – cod simmered in a fiery broth" } },
+          { name: { ko: "대구맑은탕", en: "Clear Cod Soup" }, price: 15000, photo: "daegu-malgeuntang.jpg", alt: { ko: "생선까시 대구맑은탕 – 맑고 시원한 국물의 대구탕", en: "Saengseonkkasi clear cod soup – cod in a clear, refreshing broth" } },
+          { name: { ko: "대구머리탕", en: "Cod Head Soup" }, price: 15000 },
+          { name: { ko: "아구매운탕", en: "Spicy Monkfish Stew" }, price: 16000, photo: "agu-maeuntang.jpg", alt: { ko: "생선까시 아구매운탕 – 얼큰한 국물의 아구 매운탕", en: "Saengseonkkasi spicy monkfish stew – monkfish in a spicy broth" } },
+          { name: { ko: "아구맑은탕", en: "Clear Monkfish Soup" }, price: 16000, photo: "agu-malgeuntang.jpg", alt: { ko: "생선까시 아구맑은탕 – 맑고 시원한 아구탕", en: "Saengseonkkasi clear monkfish soup – monkfish in a clear, refreshing broth" } },
           // 사진 파일명(al-add / goni-add)은 실제 내용과 반대이므로 이름을 신뢰하지 말 것: al-add.jpg = 곤이, goni-add.jpg = 알
-          { name: "알 추가", price: 7000, noDiscount: true, sub: "사리 추가", photo: "goni-add.jpg", alt: "생선까시 알 추가 – 탕에 넣어 드시는 대구 알" },
-          { name: "곤이 추가", price: 5000, noDiscount: true, sub: "사리 추가", photo: "al-add.jpg", alt: "생선까시 곤이 추가 – 탕에 넣어 드시는 대구 곤이" }
+          { name: { ko: "알 추가", en: "Add Fish Roe" }, price: 7000, noDiscount: true, sub: { ko: "사리 추가", en: "Add-on" }, photo: "goni-add.jpg", alt: { ko: "생선까시 알 추가 – 탕에 넣어 드시는 대구 알", en: "Saengseonkkasi add fish roe – cod roe to add to your stew" } },
+          { name: { ko: "곤이 추가", en: "Add Cod Milt" }, price: 5000, noDiscount: true, sub: { ko: "사리 추가", en: "Add-on" }, photo: "al-add.jpg", alt: { ko: "생선까시 곤이 추가 – 탕에 넣어 드시는 대구 곤이", en: "Saengseonkkasi add cod milt – cod milt to add to your stew" } }
         ]
       },
       braised: {
-        note: "밥도둑 양념이 깊게 밴 생선조림 메뉴입니다.",
+        note: { ko: "밥도둑 양념이 깊게 밴 생선조림 메뉴입니다.", en: "Richly braised fish dishes — the sauce alone goes great with rice." },
         takeoutEligible: true,
         items: [
-          { name: "김치고등어", price: 15000, tag: "추천", photo: "kimchi-mackerel.jpg", alt: "생선까시 김치고등어 – 칼칼한 김치와 함께 조린 고등어" },
-          { name: "무고등어", price: 14000, photo: "mu-mackerel.jpg", alt: "생선까시 무고등어 – 무를 넣고 자작하게 조린 고등어" },
-          { name: "갈치조림", price: 14000, photo: "galchi-jorim.jpg", alt: "생선까시 갈치조림 – 양념이 깊게 밴 갈치조림" },
-          { name: "코다리조림", price: 14000, photo: "kodari-jorim.jpg", alt: "생선까시 코다리조림 – 양념이 깊게 밴 코다리 조림" }
+          { name: { ko: "김치고등어", en: "Kimchi Braised Mackerel" }, price: 15000, tag: { ko: "추천", en: "Recommended" }, photo: "kimchi-mackerel.jpg", alt: { ko: "생선까시 김치고등어 – 칼칼한 김치와 함께 조린 고등어", en: "Saengseonkkasi kimchi braised mackerel – mackerel braised with tangy kimchi" } },
+          { name: { ko: "무고등어", en: "Radish Braised Mackerel" }, price: 14000, photo: "mu-mackerel.jpg", alt: { ko: "생선까시 무고등어 – 무를 넣고 자작하게 조린 고등어", en: "Saengseonkkasi radish braised mackerel – mackerel braised with radish in a rich sauce" } },
+          { name: { ko: "갈치조림", en: "Braised Hairtail" }, price: 14000, photo: "galchi-jorim.jpg", alt: { ko: "생선까시 갈치조림 – 양념이 깊게 밴 갈치조림", en: "Saengseonkkasi braised hairtail – hairtail braised in a deeply seasoned sauce" } },
+          { name: { ko: "코다리조림", en: "Braised Semi-dried Pollock" }, price: 14000, photo: "kodari-jorim.jpg", alt: { ko: "생선까시 코다리조림 – 양념이 깊게 밴 코다리 조림", en: "Saengseonkkasi braised semi-dried pollock – semi-dried pollock braised in a deeply seasoned sauce" } }
         ]
       },
       special: {
-        note: "부담 없이 즐기기 좋은 별미 한 끼입니다. (알밥은 포장 할인 제외)",
+        note: { ko: "부담 없이 즐기기 좋은 별미 한 끼입니다. (알밥은 포장 할인 제외)", en: "Easy, crowd-pleasing extras for a light meal. (Fish-roe rice is excluded from the takeout discount)" },
         takeoutEligible: true,
         items: [
-          { name: "순두부찌개", price: 10000, photo: "sundubu-jjigae.jpg", alt: "생선까시 순두부찌개 – 뚝배기에 끓여 낸 순두부찌개" },
-          { name: "뚝배기불고기", price: 12000, photo: "ttukbaegi-bulgogi.jpg", alt: "생선까시 뚝배기불고기 – 뚝배기에 끓여 낸 불고기" },
-          { name: "알밥", price: 9000, noDiscount: true, photo: "al-bap.jpg", alt: "생선까시 알밥 – 알과 채소를 올린 알밥" }
+          { name: { ko: "순두부찌개", en: "Soft Tofu Stew" }, price: 10000, photo: "sundubu-jjigae.jpg", alt: { ko: "생선까시 순두부찌개 – 뚝배기에 끓여 낸 순두부찌개", en: "Saengseonkkasi soft tofu stew – soft tofu stew served bubbling in an earthenware pot" } },
+          { name: { ko: "뚝배기불고기", en: "Earthenware Pot Bulgogi" }, price: 12000, photo: "ttukbaegi-bulgogi.jpg", alt: { ko: "생선까시 뚝배기불고기 – 뚝배기에 끓여 낸 불고기", en: "Saengseonkkasi earthenware pot bulgogi – bulgogi served bubbling in an earthenware pot" } },
+          { name: { ko: "알밥", en: "Fish Roe Rice" }, price: 9000, noDiscount: true, photo: "al-bap.jpg", alt: { ko: "생선까시 알밥 – 알과 채소를 올린 알밥", en: "Saengseonkkasi fish roe rice – rice topped with fish roe and vegetables" } }
         ]
       },
       drink: {
-        note: "식사와 곁들이기 좋은 주류 및 음료입니다. (주류·음료는 포장 할인 제외)",
+        note: { ko: "식사와 곁들이기 좋은 주류 및 음료입니다. (주류·음료는 포장 할인 제외)", en: "Drinks and alcohol to enjoy with your meal. (Excluded from the takeout discount)" },
         takeoutEligible: false,
         items: [
-          { name: "소주", price: 5000, noDiscount: true, photo: "soju.jpg", alt: "생선까시에서 함께 드실 수 있는 소주" },
-          { name: "맥주", price: 5000, noDiscount: true },
-          { name: "청하", price: 6000, noDiscount: true },
-          { name: "막걸리", price: 4000, noDiscount: true },
-          { name: "음료수", price: 2000, noDiscount: true, photo: "drink.jpg", alt: "생선까시 음료수 – 콜라·사이다" }
+          { name: { ko: "소주", en: "Soju" }, price: 5000, noDiscount: true, photo: "soju.jpg", alt: { ko: "생선까시에서 함께 드실 수 있는 소주", en: "Soju served at Saengseonkkasi" } },
+          { name: { ko: "맥주", en: "Beer" }, price: 5000, noDiscount: true },
+          { name: { ko: "청하", en: "Cheongha Rice Wine" }, price: 6000, noDiscount: true },
+          { name: { ko: "막걸리", en: "Makgeolli" }, price: 4000, noDiscount: true },
+          { name: { ko: "음료수", en: "Soft Drinks" }, price: 2000, noDiscount: true, photo: "drink.jpg", alt: { ko: "생선까시 음료수 – 콜라·사이다", en: "Soft drinks at Saengseonkkasi – cola and cider" } }
         ]
       }
     };
@@ -2108,29 +2412,41 @@
     const noteEl = document.getElementById("menu-note");
     const takeoutCheck = document.getElementById("takeout-check");
 
+    function pickText(v) {
+      if (v == null) return "";
+      if (typeof v === "string") return v;
+      return v[currentLang] || v.ko || "";
+    }
+
     function won(n) {
-      return n.toLocaleString("ko-KR") + "원";
+      return currentLang === "en"
+        ? "₩" + n.toLocaleString("en-US")
+        : n.toLocaleString("ko-KR") + "원";
     }
 
     function renderMenu() {
       const cat = MENU_DATA[currentCat];
-      noteEl.textContent = cat.note;
+      noteEl.textContent = pickText(cat.note);
       gridEl.innerHTML = cat.items.map(item => {
+        const name = pickText(item.name);
+        const tag = pickText(item.tag);
+        const sub = pickText(item.sub);
+        const alt = pickText(item.alt) || name;
         const discounted = takeoutMode && cat.takeoutEligible && !item.noDiscount;
         const finalPrice = discounted ? Math.max(0, item.price - 2000) : item.price;
         const thumb = item.photo
           ? `<div class="menu-thumb">
-               <img src="images/menu/thumb/${item.photo}" srcset="images/menu/thumb/${item.photo} 320w, images/menu/${item.photo} 640w" sizes="(min-width: 680px) 84px, 78px" alt="${item.alt || item.name}" loading="lazy" decoding="async" width="84" height="84" />
+               <img src="images/menu/thumb/${item.photo}" srcset="images/menu/thumb/${item.photo} 320w, images/menu/${item.photo} 640w" sizes="(min-width: 680px) 84px, 78px" alt="${alt}" loading="lazy" decoding="async" width="84" height="84" />
                <span class="menu-thumb-zoom" aria-hidden="true">🔍</span>
              </div>`
           : "";
         const body = `
             <div class="menu-item-body">
               <div class="menu-item-name">
-                ${item.name}
-                ${item.tag ? `<span class="menu-item-tag">${item.tag}</span>` : ""}
+                ${name}
+                ${tag ? `<span class="menu-item-tag">${tag}</span>` : ""}
               </div>
-              ${item.sub ? `<div class="menu-item-sub">${item.sub}</div>` : ""}
+              ${sub ? `<div class="menu-item-sub">${sub}</div>` : ""}
             </div>`;
         const price = `
             <div class="menu-price">
@@ -2138,13 +2454,15 @@
               ${won(finalPrice)}
             </div>`;
         if (item.photo) {
-          return `<button type="button" class="menu-item is-photo" data-photo="images/menu/${item.photo}" data-name="${item.name}" data-price="${finalPrice}" data-original="${item.price}" data-alt="${item.alt || item.name}" aria-label="${item.name} 사진 크게 보기">
+          return `<button type="button" class="menu-item is-photo" data-photo="images/menu/${item.photo}" data-name="${name}" data-price="${finalPrice}" data-original="${item.price}" data-alt="${alt}" aria-label="${T(name + " 사진 크게 보기", "View photo of " + name + " larger")}">
               ${thumb}${body}${price}
             </button>`;
         }
         return `<div class="menu-item">${body}${price}</div>`;
       }).join("");
     }
+
+    LANG_HOOKS.push(renderMenu);
 
     /* ---------- 메뉴 사진 크게 보기 (라이트박스) ---------- */
     const lightbox = document.getElementById("menu-lightbox");
@@ -2242,11 +2560,16 @@
       }
     });
 
+    function applyInstalledLabels() {
+      if (!saveAppBtn || !saveAppBtn.classList.contains("is-saved")) return;
+      saveAppBtn.querySelector(".save-app-text strong").textContent = T("홈 화면에 생선까시 추가 완료", "Saengseonkkasi Added to Home Screen");
+      saveAppBtn.querySelector(".save-app-text small").textContent = T("홈 화면 아이콘으로 바로 열 수 있어요", "Tap the home screen icon to open it anytime");
+    }
+
     window.addEventListener("appinstalled", () => {
       deferredPrompt = null;
       saveAppBtn.classList.add("is-saved");
-      saveAppBtn.querySelector(".save-app-text strong").textContent = "홈 화면에 생선까시 추가 완료";
-      saveAppBtn.querySelector(".save-app-text small").textContent = "홈 화면 아이콘으로 바로 열 수 있어요";
+      applyInstalledLabels();
       if (qrFab) qrFab.classList.remove("is-on");
       closeSaveModal();
       showSaveModal("installed");
@@ -2261,17 +2584,17 @@
     }
 
     function inAppName(ua) {
-      if (/KAKAOTALK/i.test(ua)) return "카카오톡";
-      if (/NAVER\(/i.test(ua)) return "네이버";
-      if (/Instagram/i.test(ua)) return "인스타그램";
-      if (/FBAN|FBAV|FB_IAB/i.test(ua)) return "페이스북";
-      if (/Line\//i.test(ua)) return "라인";
-      if (/DaumApps|Daum/i.test(ua)) return "다음";
-      if (/everytimeApp/i.test(ua)) return "에브리타임";
-      if (/TikTok|musical_ly/i.test(ua)) return "틱톡";
-      if (/Snapchat/i.test(ua)) return "스냅챗";
-      if (/Twitter/i.test(ua)) return "엑스(X)";
-      return "앱";
+      if (/KAKAOTALK/i.test(ua)) return T("카카오톡", "KakaoTalk");
+      if (/NAVER\(/i.test(ua)) return T("네이버", "Naver");
+      if (/Instagram/i.test(ua)) return T("인스타그램", "Instagram");
+      if (/FBAN|FBAV|FB_IAB/i.test(ua)) return T("페이스북", "Facebook");
+      if (/Line\//i.test(ua)) return T("라인", "LINE");
+      if (/DaumApps|Daum/i.test(ua)) return T("다음", "Daum");
+      if (/everytimeApp/i.test(ua)) return T("에브리타임", "Everytime");
+      if (/TikTok|musical_ly/i.test(ua)) return T("틱톡", "TikTok");
+      if (/Snapchat/i.test(ua)) return T("스냅챗", "Snapchat");
+      if (/Twitter/i.test(ua)) return T("엑스(X)", "X (Twitter)");
+      return T("앱", "App");
     }
 
     function detectEnv(ua) {
@@ -2304,8 +2627,8 @@
 
     function qrFooter() {
       return `<div class="qr-actions">
-        <button type="button" class="modal-link-btn" data-close>닫기</button>
-        <button type="button" class="modal-link-btn" data-hide-qr>다시 보지 않기</button>
+        <button type="button" class="modal-link-btn" data-close>${T("닫기", "Close")}</button>
+        <button type="button" class="modal-link-btn" data-hide-qr>${T("다시 보지 않기", "Don't show again")}</button>
       </div>`;
     }
 
@@ -2317,72 +2640,73 @@
           <span>▤</span><span>⧉</span>
         </div>
         <div class="ios-down">▼</div>
-        <div class="ios-menu-row">${SVG_PLUS}<span>홈 화면에 추가</span></div>
+        <div class="ios-menu-row">${SVG_PLUS}<span>${T("홈 화면에 추가", "Add to Home Screen")}</span></div>
       </div>`;
     }
 
     function buildModal(mode) {
       const ua = navigator.userAgent || "";
       const appName = inAppName(ua);
-      const closeBtn = `<button type="button" class="modal-close" data-close aria-label="닫기">✕</button>`;
-      const copyBtn = `<button type="button" class="btn btn-outline btn-copy" data-copy>📋 주소 복사</button>`;
+      const closeBtn = `<button type="button" class="modal-close" data-close aria-label="${T("닫기", "Close")}">✕</button>`;
+      const copyBtn = `<button type="button" class="btn btn-outline btn-copy" data-copy>${T("📋 주소 복사", "📋 Copy URL")}</button>`;
+      const modalTitle = T("📌 홈 화면에 생선까시 추가", "📌 Add Saengseonkkasi to Your Home Screen");
 
       if (mode === "installed") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">✅ 홈 화면에 생선까시 추가가 완료됐어요!</h3>${closeBtn}</div>
-          <p>홈 화면의 <strong>생선까시</strong> 아이콘을 누르면 언제든 바로 열립니다. 오늘도 정성껏 구워 두겠습니다.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${T("✅ 홈 화면에 생선까시 추가가 완료됐어요!", "✅ Saengseonkkasi has been added to your home screen!")}</h3>${closeBtn}</div>
+          <p>${T("홈 화면의 <strong>생선까시</strong> 아이콘을 누르면 언제든 바로 열립니다. 오늘도 정성껏 구워 두겠습니다.", "Tap the <strong>Saengseonkkasi</strong> icon on your home screen to open it anytime. We'll keep grilling with care today, too.")}</p>
           <div class="modal-actions">
-            <a class="btn btn-navy" href="tel:02-977-9293">📞 전화 주문</a>
-            <button type="button" class="btn btn-outline" data-close>확인</button>
+            <a class="btn btn-navy" href="tel:02-977-9293">${T("📞 전화 주문", "📞 Order by Phone")}</a>
+            <button type="button" class="btn btn-outline" data-close>${T("확인", "OK")}</button>
           </div>`;
       }
 
       if (mode === "already") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 이미 홈 화면에 생선까시가 추가되어 있어요!</h3>${closeBtn}</div>
-          <p>지금 이 화면은 홈 화면에 추가한 <strong>생선까시</strong> 앱으로 열려 있습니다. 언제든 아이콘만 누르면 바로 열려요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${T("📌 이미 홈 화면에 생선까시가 추가되어 있어요!", "📌 Saengseonkkasi is already on your home screen!")}</h3>${closeBtn}</div>
+          <p>${T("지금 이 화면은 홈 화면에 추가한 <strong>생선까시</strong> 앱으로 열려 있습니다. 언제든 아이콘만 누르면 바로 열려요.", "You're viewing the <strong>Saengseonkkasi</strong> app you added to your home screen. Just tap the icon anytime to open it.")}</p>
           <div class="modal-actions">
-            <a class="btn btn-navy" href="#menu" data-close>🍽️ 메뉴 보기</a>
-            <button type="button" class="btn btn-outline" data-close>확인</button>
+            <a class="btn btn-navy" href="#menu" data-close>${T("🍽️ 메뉴 보기", "🍽️ View Menu")}</a>
+            <button type="button" class="btn btn-outline" data-close>${T("확인", "OK")}</button>
           </div>`;
       }
 
       if (mode === "qr-install") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
+          <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
           <div class="qr-hero">
             <div class="qr-hero-icon"><img src="/images/icon-192.png?v=2" alt="" /></div>
-            <p class="qr-hero-lead">아래 버튼을 누르고 <strong>‘추가’</strong>만 누르면<br />홈 화면에 <strong>생선까시</strong> 바로가기가 생겨요.</p>
+            <p class="qr-hero-lead">${T("아래 버튼을 누르고 <strong>‘추가’</strong>만 누르면<br />홈 화면에 <strong>생선까시</strong> 바로가기가 생겨요.", "Tap the button below, then just tap <strong>“Add”</strong><br />to get a <strong>Saengseonkkasi</strong> shortcut on your home screen.")}</p>
           </div>
-          <button type="button" class="qr-cta" data-install>📲 홈 화면에 생선까시 추가</button>
-          <p class="qr-cta-note">메뉴 · 영업시간 · 오시는 길을 아이콘 한 번에 열 수 있어요.</p>
+          <button type="button" class="qr-cta" data-install>${T("📲 홈 화면에 생선까시 추가", "📲 Add Saengseonkkasi to Home Screen")}</button>
+          <p class="qr-cta-note">${T("메뉴 · 영업시간 · 오시는 길을 아이콘 한 번에 열 수 있어요.", "Open the menu, hours, and directions with a single tap.")}</p>
           ${qrFooter()}`;
       }
 
       if (mode === "qr-android") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
-          <p>지금 보시는 브라우저에서 아래 순서대로 누르면 홈 화면에 바로가기가 생겨요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
+          <p>${T("지금 보시는 브라우저에서 아래 순서대로 누르면 홈 화면에 바로가기가 생겨요.", "In this browser, follow these steps to add a shortcut to your home screen.")}</p>
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>오른쪽 위(또는 아래) <strong>⋮ 메뉴</strong>를 눌러요.</span></li>
-            <li><span class="num">2</span><span><strong>‘홈 화면에 추가’</strong> 또는 <strong>‘앱 설치’</strong>를 눌러요.</span></li>
-            <li><span class="num">3</span><span><strong>‘추가’</strong>를 누르면 홈 화면에 생선까시 아이콘이 생겨요.</span></li>
+            <li><span class="num">1</span><span>${T("오른쪽 위(또는 아래) <strong>⋮ 메뉴</strong>를 눌러요.", "Tap the <strong>⋮ menu</strong> at the top right (or bottom).")}</span></li>
+            <li><span class="num">2</span><span>${T("<strong>‘홈 화면에 추가’</strong> 또는 <strong>‘앱 설치’</strong>를 눌러요.", "Tap <strong>“Add to Home screen”</strong> or <strong>“Install app.”</strong>")}</span></li>
+            <li><span class="num">3</span><span>${T("<strong>‘추가’</strong>를 누르면 홈 화면에 생선까시 아이콘이 생겨요.", "Tap <strong>“Add,”</strong> and the Saengseonkkasi icon appears on your home screen.")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
-          <p class="modal-note">카카오톡·네이버 같은 앱 안에서 열렸다면, 먼저 오른쪽 위 <strong>⋮</strong>(또는 아래 메뉴) → <strong>‘다른 브라우저로 열기’</strong>(크롬)를 눌러 주세요.</p>
+          <p class="modal-note">${T("카카오톡·네이버 같은 앱 안에서 열렸다면, 먼저 오른쪽 위 <strong>⋮</strong>(또는 아래 메뉴) → <strong>‘다른 브라우저로 열기’</strong>(크롬)를 눌러 주세요.", "If you opened this in an app like KakaoTalk or Naver, first tap <strong>⋮</strong> at the top right (or the menu below) → <strong>“Open in another browser”</strong> (Chrome).")}</p>
           ${qrFooter()}`;
       }
 
       if (mode === "qr-ios") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
-          <p>사파리 아래 <strong>공유 버튼</strong>만 누르면 돼요. 아래 두 번만 따라 해 주세요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
+          <p>${T("사파리 아래 <strong>공유 버튼</strong>만 누르면 돼요. 아래 두 번만 따라 해 주세요.", "Just tap the <strong>Share button</strong> at the bottom of Safari. Follow the steps below.")}</p>
           ${iosVisual()}
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>화면 맨 아래 가운데 <strong>공유 버튼(□↑)</strong>을 눌러요.</span></li>
-            <li><span class="num">2</span><span>목록을 조금 내려 <strong>‘홈 화면에 추가’</strong>를 눌러요.</span></li>
-            <li><span class="num">3</span><span>오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 생선까시가 생겨요.</span></li>
+            <li><span class="num">1</span><span>${T("화면 맨 아래 가운데 <strong>공유 버튼(□↑)</strong>을 눌러요.", "Tap the <strong>Share button (□↑)</strong> at the bottom center of the screen.")}</span></li>
+            <li><span class="num">2</span><span>${T("목록을 조금 내려 <strong>‘홈 화면에 추가’</strong>를 눌러요.", "Scroll down a little and tap <strong>“Add to Home Screen.”</strong>")}</span></li>
+            <li><span class="num">3</span><span>${T("오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 생선까시가 생겨요.", "Tap <strong>“Add”</strong> at the top right, and Saengseonkkasi appears on your home screen.")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
@@ -2391,11 +2715,11 @@
 
       if (mode === "qr-ios-other") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
-          <p>아이폰은 <strong>사파리(Safari)</strong>에서만 홈 화면에 추가할 수 있어요. 지금 브라우저의 <strong>공유/더보기</strong>에서 ‘Safari로 열기’를 눌러 주세요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
+          <p>${T("아이폰은 <strong>사파리(Safari)</strong>에서만 홈 화면에 추가할 수 있어요. 지금 브라우저의 <strong>공유/더보기</strong>에서 ‘Safari로 열기’를 눌러 주세요.", "On iPhone, you can add to the home screen only in <strong>Safari</strong>. In this browser's <strong>Share/More</strong> menu, tap “Open in Safari.”")}</p>
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>오른쪽 위(또는 아래) <strong>더보기 ⋯</strong> → <strong>‘Safari로 열기’</strong></span></li>
-            <li><span class="num">2</span><span>사파리 아래 <strong>공유 버튼(□↑)</strong> → <strong>‘홈 화면에 추가’</strong> → <strong>‘추가’</strong></span></li>
+            <li><span class="num">1</span><span>${T("오른쪽 위(또는 아래) <strong>더보기 ⋯</strong> → <strong>‘Safari로 열기’</strong>", "Top right (or bottom) <strong>More ⋯</strong> → <strong>“Open in Safari”</strong>")}</span></li>
+            <li><span class="num">2</span><span>${T("사파리 아래 <strong>공유 버튼(□↑)</strong> → <strong>‘홈 화면에 추가’</strong> → <strong>‘추가’</strong>", "In Safari: <strong>Share (□↑)</strong> → <strong>“Add to Home Screen”</strong> → <strong>“Add”</strong>")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
@@ -2404,72 +2728,72 @@
 
       if (mode === "ios") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 아이폰은 이렇게 생선까시를 추가해요</h3>${closeBtn}</div>
-          <p>사파리(Safari)에서 열려 있을 때 아래 순서대로 눌러 주세요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${T("📌 아이폰은 이렇게 생선까시를 추가해요", "📌 How to Add Saengseonkkasi on iPhone")}</h3>${closeBtn}</div>
+          <p>${T("사파리(Safari)에서 열려 있을 때 아래 순서대로 눌러 주세요.", "When this page is open in Safari, follow these steps.")}</p>
           ${iosVisual()}
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>화면 맨 아래 가운데의 <strong>공유 버튼(□↑)</strong>을 눌러 주세요.</span></li>
-            <li><span class="num">2</span><span>목록을 조금 내려 <strong>‘홈 화면에 추가’</strong>를 눌러 주세요.</span></li>
-            <li><span class="num">3</span><span>오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 생선까시가 생겨요.</span></li>
+            <li><span class="num">1</span><span>${T("화면 맨 아래 가운데의 <strong>공유 버튼(□↑)</strong>을 눌러 주세요.", "Tap the <strong>Share button (□↑)</strong> at the bottom center of the screen.")}</span></li>
+            <li><span class="num">2</span><span>${T("목록을 조금 내려 <strong>‘홈 화면에 추가’</strong>를 눌러 주세요.", "Scroll down a little and tap <strong>“Add to Home Screen.”</strong>")}</span></li>
+            <li><span class="num">3</span><span>${T("오른쪽 위 <strong>‘추가’</strong>를 누르면 홈 화면에 생선까시가 생겨요.", "Tap <strong>“Add”</strong> at the top right, and Saengseonkkasi appears on your home screen.")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
-          <p class="modal-note">사파리가 아닌 앱(카톡·네이버)에서 열렸다면, 먼저 사파리로 열어 주세요.</p>`;
+          <p class="modal-note">${T("사파리가 아닌 앱(카톡·네이버)에서 열렸다면, 먼저 사파리로 열어 주세요.", "If you opened this in an app other than Safari (KakaoTalk, Naver), please open it in Safari first.")}</p>`;
       }
 
       if (mode === "android") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
-          <p>크롬(Chrome)에서 두 번만 누르면 돼요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
+          <p>${T("크롬(Chrome)에서 두 번만 누르면 돼요.", "Just follow these steps in Chrome.")}</p>
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>오른쪽 위 <strong>⋮</strong> 메뉴를 눌러요.</span></li>
-            <li><span class="num">2</span><span><strong>‘앱 설치’</strong> 또는 <strong>‘홈 화면에 추가’</strong>를 눌러요.</span></li>
-            <li><span class="num">3</span><span><strong>‘설치’</strong>를 누르면 홈 화면에 생선까시 아이콘이 생겨요.</span></li>
+            <li><span class="num">1</span><span>${T("오른쪽 위 <strong>⋮</strong> 메뉴를 눌러요.", "Tap the <strong>⋮</strong> menu at the top right.")}</span></li>
+            <li><span class="num">2</span><span>${T("<strong>‘앱 설치’</strong> 또는 <strong>‘홈 화면에 추가’</strong>를 눌러요.", "Tap <strong>“Install app”</strong> or <strong>“Add to Home screen.”</strong>")}</span></li>
+            <li><span class="num">3</span><span>${T("<strong>‘설치’</strong>를 누르면 홈 화면에 생선까시 아이콘이 생겨요.", "Tap <strong>“Install,”</strong> and the Saengseonkkasi icon appears on your home screen.")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
-          <p class="modal-note">메뉴가 안 보이면 오른쪽 위 ⋮ → ‘더보기’에서 찾아보세요.</p>`;
+          <p class="modal-note">${T("메뉴가 안 보이면 오른쪽 위 ⋮ → ‘더보기’에서 찾아보세요.", "If you don't see the option, look under ⋮ at the top right → “More.”")}</p>`;
       }
 
       if (mode === "inapp-android") {
         const kakao = /KAKAOTALK/i.test(ua);
         const openUrl = targetUrl();
         const openBtn = kakao
-          ? `<a class="btn btn-navy" href="kakaotalk://web/openExternal?url=${encodeURIComponent(openUrl)}">🌐 크롬으로 열기</a>`
-          : `<a class="btn btn-navy" href="intent://kkasi.kr/${QR_MODE ? "?qr=1" : ""}#Intent;scheme=https;package=com.android.chrome;end">🌐 크롬으로 열기</a>`;
+          ? `<a class="btn btn-navy" href="kakaotalk://web/openExternal?url=${encodeURIComponent(openUrl)}">${T("🌐 크롬으로 열기", "🌐 Open in Chrome")}</a>`
+          : `<a class="btn btn-navy" href="intent://kkasi.kr/${QR_MODE ? "?qr=1" : ""}#Intent;scheme=https;package=com.android.chrome;end">${T("🌐 크롬으로 열기", "🌐 Open in Chrome")}</a>`;
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 ${appName} 안에서는 바로 추가가 안 돼요</h3>${closeBtn}</div>
-          <p>지금은 <strong>${appName}</strong> 안에서 열려 있어요. 기본 브라우저(크롬)로 열면 홈 화면에 생선까시를 추가할 수 있어요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${T("📌 " + appName + " 안에서는 바로 추가가 안 돼요", "📌 Can't add directly from inside " + appName)}</h3>${closeBtn}</div>
+          <p>${T("지금은 <strong>" + appName + "</strong> 안에서 열려 있어요. 기본 브라우저(크롬)로 열면 홈 화면에 생선까시를 추가할 수 있어요.", "You're viewing this inside <strong>" + appName + "</strong>. Open it in your default browser (Chrome) to add Saengseonkkasi to your home screen.")}</p>
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>아래 <strong>‘크롬으로 열기’</strong>를 눌러 주세요.</span></li>
-            <li><span class="num">2</span><span>열린 크롬에서 <strong>‘홈 화면에 생선까시 추가’</strong> 버튼을 누르고 <strong>‘추가’</strong>를 누르면 끝!</span></li>
+            <li><span class="num">1</span><span>${T("아래 <strong>‘크롬으로 열기’</strong>를 눌러 주세요.", "Tap <strong>“Open in Chrome”</strong> below.")}</span></li>
+            <li><span class="num">2</span><span>${T("열린 크롬에서 <strong>‘홈 화면에 생선까시 추가’</strong> 버튼을 누르고 <strong>‘추가’</strong>를 누르면 끝!", "In Chrome, tap the <strong>“Add Saengseonkkasi to Home Screen”</strong> button, then tap <strong>“Add.”</strong> Done!")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${openBtn}${copyBtn}</div>
-          <p class="modal-note">‘크롬으로 열기’가 안 되면 주소를 복사해 크롬 주소창에 붙여넣어 주세요. 또는 오른쪽 위/아래 <strong>⋮</strong> 메뉴 → <strong>‘다른 브라우저로 열기’</strong>를 눌러도 돼요.</p>
+          <p class="modal-note">${T("‘크롬으로 열기’가 안 되면 주소를 복사해 크롬 주소창에 붙여넣어 주세요. 또는 오른쪽 위/아래 <strong>⋮</strong> 메뉴 → <strong>‘다른 브라우저로 열기’</strong>를 눌러도 돼요.", "If “Open in Chrome” doesn't work, copy the URL and paste it into Chrome's address bar, or tap <strong>⋮</strong> at the top right/bottom → <strong>“Open in another browser.”</strong>")}</p>
           ${QR_MODE ? qrFooter() : ""}`;
       }
 
       if (mode === "inapp-ios") {
         return `
-          <div class="modal-head"><h3 id="save-modal-title">📌 ${appName} 안에서는 바로 추가가 안 돼요</h3>${closeBtn}</div>
-          <p>아이폰은 <strong>사파리(Safari)</strong>로 열어야 홈 화면에 생선까시를 추가할 수 있어요.</p>
+          <div class="modal-head"><h3 id="save-modal-title">${T("📌 " + appName + " 안에서는 바로 추가가 안 돼요", "📌 Can't add directly from inside " + appName)}</h3>${closeBtn}</div>
+          <p>${T("아이폰은 <strong>사파리(Safari)</strong>로 열어야 홈 화면에 생선까시를 추가할 수 있어요.", "On iPhone, open this in <strong>Safari</strong> to add Saengseonkkasi to your home screen.")}</p>
           <ol class="modal-steps">
-            <li><span class="num">1</span><span>오른쪽 위(또는 아래) <strong>더보기 ⋯</strong>에서 <strong>‘Safari로 열기’</strong>를 눌러 주세요.</span></li>
-            <li><span class="num">2</span><span>사파리에서 아래 <strong>공유 버튼(□↑)</strong> → <strong>‘홈 화면에 추가’</strong>를 누르면 끝!</span></li>
+            <li><span class="num">1</span><span>${T("오른쪽 위(또는 아래) <strong>더보기 ⋯</strong>에서 <strong>‘Safari로 열기’</strong>를 눌러 주세요.", "Tap <strong>More ⋯</strong> at the top right (or bottom) and choose <strong>“Open in Safari.”</strong>")}</span></li>
+            <li><span class="num">2</span><span>${T("사파리에서 아래 <strong>공유 버튼(□↑)</strong> → <strong>‘홈 화면에 추가’</strong>를 누르면 끝!", "In Safari, tap <strong>Share (□↑)</strong> → <strong>“Add to Home Screen.”</strong> Done!")}</span></li>
           </ol>
           ${siteUrlBox()}
           <div class="modal-actions">${copyBtn}</div>
-          <p class="modal-note">‘Safari로 열기’가 안 보이면 주소를 복사해 사파리 주소창에 붙여넣어 주세요.</p>
+          <p class="modal-note">${T("‘Safari로 열기’가 안 보이면 주소를 복사해 사파리 주소창에 붙여넣어 주세요.", "If you don't see “Open in Safari,” copy the URL and paste it into Safari's address bar.")}</p>
           ${QR_MODE ? qrFooter() : ""}`;
       }
 
       return `
-        <div class="modal-head"><h3 id="save-modal-title">📌 홈 화면에 생선까시 추가</h3>${closeBtn}</div>
-        <p>PC에서는 브라우저 즐겨찾기에 추가해 두고, 휴대폰에서는 홈 화면에 추가하면 앱처럼 열려요.</p>
+        <div class="modal-head"><h3 id="save-modal-title">${modalTitle}</h3>${closeBtn}</div>
+        <p>${T("PC에서는 브라우저 즐겨찾기에 추가해 두고, 휴대폰에서는 홈 화면에 추가하면 앱처럼 열려요.", "On a PC, add it to your browser bookmarks; on your phone, add it to the home screen to open it like an app.")}</p>
         <ol class="modal-steps">
-          <li><span class="num">1</span><span>주소창 오른쪽의 <strong>☆</strong>를 누르거나 <strong>Ctrl+D</strong>(맥은 ⌘+D)로 즐겨찾기에 추가해요.</span></li>
-          <li><span class="num">2</span><span>휴대폰에서 아래 주소로 접속한 뒤 <strong>‘홈 화면에 추가’</strong>를 누르면 끝!</span></li>
+          <li><span class="num">1</span><span>${T("주소창 오른쪽의 <strong>☆</strong>를 누르거나 <strong>Ctrl+D</strong>(맥은 ⌘+D)로 즐겨찾기에 추가해요.", "Click <strong>☆</strong> at the right of the address bar, or press <strong>Ctrl+D</strong> (⌘+D on Mac) to bookmark it.")}</span></li>
+          <li><span class="num">2</span><span>${T("휴대폰에서 아래 주소로 접속한 뒤 <strong>‘홈 화면에 추가’</strong>를 누르면 끝!", "On your phone, visit the address below and tap <strong>“Add to Home Screen.”</strong> Done!")}</span></li>
         </ol>
         ${siteUrlBox()}
         <div class="modal-actions">${copyBtn}</div>`;
@@ -2521,10 +2845,10 @@
       if (!btn) return;
       if (!btn.dataset.label) btn.dataset.label = btn.textContent;
       if (ok) {
-        btn.textContent = "✅ 복사했어요";
+        btn.textContent = T("✅ 복사했어요", "✅ Copied!");
         btn.classList.add("done");
       } else {
-        btn.textContent = "주소를 길게 눌러 복사해 주세요";
+        btn.textContent = T("주소를 길게 눌러 복사해 주세요", "Press and hold the address to copy it");
       }
       setTimeout(() => {
         btn.textContent = btn.dataset.label;
@@ -2598,6 +2922,14 @@
         showSaveModal(qrAutoMode() || mode);
       }, delay);
     }
+
+    /* 언어 전환 시 열려 있는 모달과 설치 완료 문구도 함께 갱신 */
+    LANG_HOOKS.push(() => {
+      applyInstalledLabels();
+      if (modalBackdrop.classList.contains("open") && modalCard.dataset.mode) {
+        showSaveModal(modalCard.dataset.mode);
+      }
+    });
 
     saveAppBtn.addEventListener("click", handleSaveAppClick);
     if (qrFab) qrFab.addEventListener("click", handleSaveAppClick);
