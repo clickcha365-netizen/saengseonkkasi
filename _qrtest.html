@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>kkasi QR mobile test harness (temporary)</title>
+<style>
+  body { margin: 0; background: #d9d9d9; display: flex; justify-content: center; align-items: flex-start; padding: 20px; font-family: sans-serif; }
+  iframe { border: 0; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.3); background: #fff; }
+  article { font: 13px/1.5 sans-serif; margin-left: 16px; color: #333; max-width: 360px; }
+</style>
+</head>
+<body>
+<iframe id="f" width="390" height="844" title="mobile test"></iframe>
+<article id="note">loading...</article>
+<script>
+  const UAS = {
+    android: "Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+    ios: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+    ios_chrome: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/125.0.6422.80 Mobile/15E148 Safari/604.1",
+    kakao_android: "Mozilla/5.0 (Linux; Android 14; SM-S918N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Mobile Safari/537.36 KAKAOTALK 10.8.0",
+    kakao_ios: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 10.8.0",
+    naver_android: "Mozilla/5.0 (Linux; Android 14; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 NAVER(inapp; search; 1300; 12.5.0)"
+  };
+  const q = new URLSearchParams(location.search);
+  const key = q.get("ua") || "android";
+  const ua = UAS[key] || UAS.android;
+  const install = q.get("install") === "1";
+  const hide = q.get("hide") === "1";
+  fetch("/?qr=1").then(r => r.text()).then(html => {
+    const inject = `<script>Object.defineProperty(navigator,'userAgent',{get:()=>${JSON.stringify(ua)}});<\/script>`;
+    let doc = html.replace("<head>", "<head>" + inject + '<base href="https://kkasi.kr/">');
+    // about:srcdoc에는 ?qr=1 검색어가 없으므로 QR_MODE만 테스트용으로 고정
+    doc = doc.replace('const QR_MODE = new URLSearchParams(location.search).get("qr") === "1";', "const QR_MODE = true;");
+    if (install) {
+      doc = doc.replace("</body>", `<script>
+        setTimeout(() => {
+          deferredPrompt = { prompt(){ window.__prompted = true; }, userChoice: Promise.resolve({outcome:"accepted"}) };
+          qrAutoShown = true;
+          showSaveModal("qr-install");
+        }, 1200);
+      <\/script></body>`);
+    }
+    document.getElementById("f").srcdoc = doc;
+    document.getElementById("note").textContent = "ua=" + key + " · install=" + install + " · hide=" + hide + " · 모바일 390x844 iframe에서 실제 kkasi.kr/?qr=1 HTML 렌더링";
+  });
+</script>
+</body>
+</html>
